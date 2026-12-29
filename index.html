@@ -2,51 +2,53 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Brew Log" />
   <meta name="theme-color" content="#14100D" />
   <title>Brew Log — 스페셜티 커피 브루잉 일지</title>
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231C1612'/%3E%3Cpath d='M48 64h72v36c0 22-16 38-36 38s-36-16-36-38V64z' fill='none' stroke='%23E0A96D' stroke-width='9' stroke-linejoin='round'/%3E%3Cpath d='M120 74h10c11 0 18 7 18 16s-7 16-18 16h-10' fill='none' stroke='%23E0A96D' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M68 44c0-8 8-8 8-16M90 46c0-8 8-8 8-16' fill='none' stroke='%2364C49B' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314100D'/%3E%3Cpath d='M16 18h32L39 40H25L16 18z' fill='none' stroke='%23E6A962' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M22 44h20' stroke='%23E6A962' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='50' r='2.5' fill='%2346B890'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2314100D'/%3E%3Cpath d='M44 54h92l-26 60H70L44 54z' fill='none' stroke='%23E6A962' stroke-width='9' stroke-linejoin='round'/%3E%3Cpath d='M58 124h64' stroke='%23E6A962' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M78 36c0-7 8-7 8-14M102 38c0-7 8-7 8-14' fill='none' stroke='%2346B890' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='142' r='6' fill='%2346B890'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #14100D;
-      --surface: #1C1612;
-      --surface-2: #221B16;
-      --surface-3: #2A211B;
+      --card: #1D1713;
+      --surface: #251D17;
+      --input-bg: #140F0C;
       --border: #2E241C;
-      --border-strong: #46362A;
-      --text: #F3ECE4;
-      --text-2: #A9988A;
-      --text-muted: #7D6D60;
+      --border-strong: #403227;
 
-      --amber: #E0A96D;
-      --amber-bg: rgba(224, 169, 109, 0.14);
-      --amber-bd: rgba(224, 169, 109, 0.35);
+      --text: #F4EDE6;
+      --text-2: #A99A8E;
+      --muted: #786A5F;
 
-      --mint: #64C49B;
-      --mint-bg: rgba(100, 196, 155, 0.14);
-      --mint-bd: rgba(100, 196, 155, 0.35);
+      --amber: #E6A962;
+      --amber-soft: rgba(230, 169, 98, 0.14);
+      --amber-bd: rgba(230, 169, 98, 0.45);
 
-      --blue: #6EA8DC;
-      --blue-bg: #1B2636;
-      --blue-bd: #2E4566;
-      --blue-text: #D8E6F8;
+      --mint: #46B890;
+      --mint-soft: rgba(70, 184, 144, 0.14);
+      --mint-bd: rgba(70, 184, 144, 0.45);
 
-      --violet: #B18CD9;
-      --taupe: #9C8A7A;
-      --danger: #E07A6D;
-      --danger-bg: rgba(224, 122, 109, 0.14);
-      --danger-bd: rgba(224, 122, 109, 0.4);
+      --blue: #5B9BD5;
+      --blue-bg: #17212E;
+      --blue-bd: #2B415C;
+      --blue-text: #CFE2F5;
 
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      --purple: #A77BCA;
+      --brown: #9D7A62;
+      --coral: #E07A68;
+
+      --danger: #D96B6B;
+      --danger-soft: rgba(217, 107, 107, 0.14);
+      --danger-bd: rgba(217, 107, 107, 0.45);
+
+      --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -56,23 +58,37 @@
       padding: 0;
       width: 100%;
       min-height: 100%;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: var(--font);
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.45;
+      color-scheme: dark;
       word-break: keep-all;
       overflow-wrap: break-word;
-      overflow-x: hidden;
     }
 
-    button, input, textarea {
+    body {
+      overflow-x: clip;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    input, textarea, select {
       font-family: inherit;
-      color: inherit;
+      font-size: 16px;
+      color: var(--text);
+      -webkit-user-select: text;
+      user-select: text;
     }
 
-    input, textarea {
-      font-size: 16px; /* iOS Safari 자동 확대 방지 */
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      cursor: pointer;
     }
 
     [hidden] {
@@ -85,47 +101,83 @@
       max-width: 560px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: calc(56px + env(safe-area-inset-bottom));
       background: var(--bg);
+    }
+
+    /* Error Diagnostic Card */
+    .error-card {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      top: calc(10px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      width: calc(100% - 24px);
+      max-width: 536px;
+      background: #2A1614;
+      border: 1px solid var(--danger-bd);
+      border-radius: 16px;
+      padding: 14px;
+      color: #F7D8D6;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+    .error-card.is-open {
+      display: block;
+      pointer-events: auto;
+    }
+    .error-card pre {
+      margin: 8px 0 10px;
+      padding: 8px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 120px;
+      overflow-y: auto;
     }
 
     /* Sticky Header */
     .app-header {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 20;
       background: rgba(20, 16, 13, 0.96);
       border-bottom: 1px solid var(--border);
-      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      min-width: 38px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--card);
       color: var(--text-2);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      padding: 0;
     }
     .icon-btn:active {
+      background: var(--surface);
       transform: scale(0.96);
-      background: var(--surface-3);
     }
     .icon-btn.accent {
       color: var(--amber);
       border-color: var(--amber-bd);
-      background: var(--amber-bg);
+      background: var(--amber-soft);
     }
-    .icon-btn.danger:hover {
+    .icon-btn.danger:active {
       color: var(--danger);
       border-color: var(--danger-bd);
     }
@@ -133,130 +185,112 @@
     .header-center {
       flex: 1;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .header-meta-row {
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 2px;
+      min-width: 0;
     }
-    .header-date {
-      font-size: 11.5px;
-      color: var(--text-2);
+    .header-date-input {
+      width: 118px;
+      max-width: 56%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
       padding: 1px 4px;
-      border-radius: 5px;
-      cursor: pointer;
+      margin-left: -4px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-2);
+      outline: none;
     }
-    .header-date:active { background: var(--surface-2); }
+    .header-date-input:focus {
+      background: var(--input-bg);
+      border-color: var(--amber);
+      color: var(--text);
+    }
     .save-pill {
       font-size: 10.5px;
+      font-weight: 700;
       color: var(--mint);
-      background: var(--mint-bg);
+      background: var(--mint-soft);
       border: 1px solid var(--mint-bd);
-      padding: 1px 7px;
+      padding: 2px 7px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
-    .header-title {
+    .save-pill.saving {
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-color: var(--amber-bd);
+    }
+    .header-title-input {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 1px 4px;
+      margin-left: -4px;
       font-size: 16px;
       font-weight: 700;
       color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      padding: 1px 4px;
-      margin-left: -4px;
-      border-radius: 6px;
-      cursor: pointer;
+      outline: none;
     }
-    .header-title:active { background: var(--surface-2); }
+    .header-title-input:focus {
+      background: var(--input-bg);
+      border-color: var(--amber);
+    }
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
-    }
-
-    .header-inline-input {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--amber);
-      border-radius: 7px;
-      padding: 3px 8px;
-      color: var(--text);
-      outline: none;
     }
 
     /* Main Content */
     .main-content {
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    /* Tip Banner */
-    .tip-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      color: var(--text-2);
-    }
-    .tip-banner-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .tip-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--amber);
-      flex-shrink: 0;
-    }
-    .tip-close {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* Card */
+    /* Cards */
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: 18px;
       overflow: hidden;
     }
     .card-header {
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      cursor: pointer;
-      user-select: none;
+    }
+    .card-header-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
     }
     .card-eyebrow {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--muted);
     }
     .card-header-left {
       display: flex;
@@ -267,46 +301,48 @@
       font-size: 11.5px;
       font-weight: 700;
       color: var(--amber);
-      background: var(--amber-bg);
+      background: var(--amber-soft);
       border: 1px solid var(--amber-bd);
       padding: 2px 9px;
       border-radius: 999px;
+      font-variant-numeric: tabular-nums;
     }
     .card-body {
-      padding: 0 14px 14px;
+      padding: 0 13px 13px;
     }
 
-    /* Recipe Specs Grid */
+    /* RECIPE SPECS Grid */
     .spec-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 9px;
     }
-    .spec-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-      min-height: 60px;
+    .spec-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      min-height: 64px;
+      text-align: left;
       width: 100%;
     }
-    .spec-box:active {
-      border-color: var(--amber-bd);
-      background: var(--surface-3);
+    .spec-card:focus-within {
+      border-color: var(--amber);
+      background: var(--input-bg);
     }
-    .spec-box.full {
+    .spec-card.full {
       grid-column: span 2;
     }
-    .spec-box.ratio-box {
-      background: rgba(224, 169, 109, 0.08);
-      border-color: rgba(224, 169, 109, 0.28);
-      cursor: default;
+    .spec-card.picker-btn:active {
+      border-color: var(--amber-bd);
+      background: #2D231C;
+    }
+    .spec-card.ratio-card {
+      background: rgba(230, 169, 98, 0.08);
+      border-color: var(--amber-bd);
     }
     .spec-label-row {
       display: flex;
@@ -314,132 +350,80 @@
       justify-content: space-between;
       gap: 6px;
       font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+      color: var(--muted);
+      margin-bottom: 3px;
     }
-    .spec-value {
-      font-size: 15px;
+    .spec-input-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      min-width: 0;
+    }
+    .spec-native-input {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      padding: 1px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+    .spec-unit {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      flex-shrink: 0;
+    }
+    .spec-value-text {
+      font-size: 15.5px;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .spec-box.ratio-box .spec-value {
+    .spec-card.ratio-card .spec-value-text {
+      font-size: 18px;
+      font-weight: 800;
       color: var(--amber);
-      font-weight: 700;
-    }
-    .spec-unit {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-2);
-      margin-left: 3px;
-    }
-    .spec-input {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--amber);
-      border-radius: 7px;
-      padding: 4px 8px;
-      color: var(--text);
-      outline: none;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Grind Editor Panel */
-    .grind-editor {
-      grid-column: span 2;
-      background: var(--surface-2);
-      border: 1px solid var(--amber-bd);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .grind-editor-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .grind-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .nudge-btn {
-      flex: 1;
-      height: 38px;
-      border-radius: 9px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-3);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .nudge-btn:active { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber); }
-    .grind-num-input {
-      width: 78px;
-      height: 38px;
-      text-align: center;
-      font-weight: 700;
-      background: var(--bg);
-      border: 1px solid var(--amber);
-      border-radius: 9px;
-      color: var(--amber);
-      outline: none;
-    }
-    .unit-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .chip-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text-2);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip-btn.active {
-      background: var(--amber-bg);
-      border-color: var(--amber-bd);
-      color: var(--amber);
-    }
-
-    /* Timeline */
+    /* BREW TIMELINE */
     .timeline-card {
-      padding: 16px 14px 14px;
+      padding: 15px 13px 13px;
     }
-    .timeline-header {
+    .timeline-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
       padding: 0 2px;
     }
-    .timeline-list {
-      display: flex;
-      flex-direction: column;
-    }
     .tl-row {
       display: grid;
-      grid-template-columns: 54px 20px minmax(0, 1fr);
-      gap: 0 10px;
+      grid-template-columns: 64px 20px minmax(0, 1fr);
+      gap: 0 8px;
       position: relative;
     }
-    .tl-time {
+    .tl-time-input {
+      width: 100%;
       text-align: right;
-      font-size: 13px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 2px;
+      font-size: 16px;
       font-weight: 600;
       color: var(--amber);
-      padding-top: 2px;
-      cursor: pointer;
-      white-space: nowrap;
+      outline: none;
       font-variant-numeric: tabular-nums;
+    }
+    .tl-time-input:focus {
+      background: var(--input-bg);
+      border-color: var(--amber);
     }
     .tl-axis {
       position: relative;
@@ -448,23 +432,21 @@
       align-items: center;
     }
     .tl-dot {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      margin-top: 4px;
-      border: 2px solid var(--surface);
-      cursor: pointer;
+      margin-top: 7px;
+      border: 2px solid var(--card);
+      padding: 0;
       flex-shrink: 0;
       z-index: 2;
-      transition: transform 0.15s;
     }
-    .tl-dot:active { transform: scale(1.25); }
     .tl-line {
       width: 1.5px;
       flex: 1;
       background: var(--border-strong);
       margin-top: 4px;
-      min-height: 22px;
+      min-height: 24px;
     }
     .tl-row:last-child .tl-line {
       display: none;
@@ -473,77 +455,86 @@
       padding-bottom: 20px;
       min-width: 0;
     }
-    .tl-top-line {
+    .tl-top-row {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
     .tl-title-group {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 7px;
-      min-width: 0;
+      gap: 6px;
       flex: 1;
+      min-width: 0;
     }
     .badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 6px;
       border: 1px solid transparent;
-      cursor: pointer;
-      user-select: none;
-      letter-spacing: 0.02em;
+      flex-shrink: 0;
     }
     .badge.closed {
       color: var(--amber);
-      background: var(--amber-bg);
+      background: var(--amber-soft);
       border-color: var(--amber-bd);
     }
     .badge.open {
       color: var(--mint);
-      background: var(--mint-bg);
+      background: var(--mint-soft);
       border-color: var(--mint-bd);
     }
-    .tl-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
+    .tl-title-input {
+      flex: 1;
+      min-width: 96px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
       padding: 1px 4px;
       margin-left: -4px;
-      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
     }
-    .tl-title:active { background: var(--surface-2); }
+    .tl-title-input:focus {
+      background: var(--input-bg);
+      border-color: var(--amber);
+    }
     .tl-more-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 9px;
       border: 1px solid transparent;
       background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: flex;
+      color: var(--muted);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      padding: 0;
       flex-shrink: 0;
     }
     .tl-more-btn:active {
-      background: var(--surface-2);
-      border-color: var(--border);
+      background: var(--surface);
+      border-color: var(--border-strong);
       color: var(--text);
     }
 
-    /* Progress Bar */
-    .tl-water-row {
-      margin-top: 8px;
+    /* Water Progress Bar */
+    .tl-water-trigger {
+      margin-top: 7px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 5px 0;
       display: flex;
       align-items: center;
       gap: 10px;
-      cursor: pointer;
-      padding: 3px 0;
+      text-align: left;
     }
     .progress-track {
       flex: 1;
@@ -553,116 +544,160 @@
       overflow: hidden;
       display: flex;
     }
-    .progress-seg-amber {
+    .prog-amber {
       height: 100%;
       background: var(--amber);
-      border-radius: 999px 0 0 999px;
     }
-    .progress-seg-amber.full {
-      border-radius: 999px;
-    }
-    .progress-seg-blue {
+    .prog-blue {
       height: 100%;
       background: var(--blue);
     }
-    .tl-water-text {
+    .tl-water-label {
       font-size: 11.5px;
       font-weight: 600;
       color: var(--amber);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
-    .tl-water-text.done {
+    .tl-water-label.done {
       color: var(--blue);
     }
 
-    .tl-desc {
-      margin-top: 6px;
-      font-size: 13px;
+    .seamless-textarea {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 3px 6px;
+      margin: -3px -6px;
       color: var(--text-2);
-      cursor: pointer;
-      padding: 2px 4px;
-      margin-left: -4px;
-      border-radius: 6px;
+      font-size: 16px;
+      line-height: 1.48;
+      resize: none;
+      overflow: hidden;
+      min-height: 28px;
+      outline: none;
+      display: block;
     }
-    .tl-desc:active { background: var(--surface-2); }
+    .seamless-textarea:focus {
+      background: var(--input-bg);
+      border-color: var(--amber);
+      color: var(--text);
+    }
+    .tl-desc-wrap {
+      margin-top: 6px;
+    }
 
-    /* Temperature Drop Blue Callout */
-    .tl-callout {
-      margin-top: 9px;
+    /* Blue Temperature Callout */
+    .tl-callout-box {
+      margin-top: 8px;
       background: var(--blue-bg);
       border: 1px solid var(--blue-bd);
       border-radius: 11px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      line-height: 1.5;
+      padding: 8px 10px;
+    }
+    .tl-callout-input {
+      width: 100%;
+      background: transparent;
+      border: none;
       color: var(--blue-text);
-      white-space: pre-line;
-      cursor: pointer;
+      font-size: 16px;
+      line-height: 1.48;
+      resize: none;
+      overflow: hidden;
+      outline: none;
+      display: block;
     }
 
     /* Drawdown Goal Card */
     .drawdown-card {
       margin-top: 8px;
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
-      cursor: pointer;
+      padding: 10px 12px;
     }
     .drawdown-top {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       flex-wrap: wrap;
     }
-    .drawdown-time {
+    .drawdown-time-input {
+      width: 98px;
       font-size: 20px;
       font-weight: 700;
       color: var(--amber);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 1px 4px;
+      margin-left: -4px;
+      outline: none;
       font-variant-numeric: tabular-nums;
     }
-    .drawdown-pill {
-      font-size: 11px;
+    .drawdown-time-input:focus {
+      background: var(--input-bg);
+      border-color: var(--amber);
+    }
+    .drawdown-label-input {
+      width: auto;
+      min-width: 90px;
+      max-width: 150px;
+      font-size: 16px;
       font-weight: 600;
       color: var(--amber);
-      background: var(--amber-bg);
+      background: var(--amber-soft);
       border: 1px solid var(--amber-bd);
-      padding: 2px 8px;
       border-radius: 6px;
+      padding: 1px 7px;
+      outline: none;
     }
-    .drawdown-note {
+    .drawdown-note-input {
+      width: 100%;
       margin-top: 6px;
-      font-size: 11.5px;
-      color: var(--text-muted);
+      font-size: 16px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 2px 4px;
+      margin-left: -4px;
+      outline: none;
+    }
+    .drawdown-note-input:focus {
+      background: var(--input-bg);
+      border-color: var(--amber);
+      color: var(--text-2);
     }
 
-    /* Inline Editors inside Timeline */
-    .inline-edit-box {
-      background: var(--bg);
-      border: 1px solid var(--amber-bd);
-      border-radius: 10px;
-      padding: 8px;
-      margin-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .inline-edit-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 6px;
-    }
-    .btn {
-      height: 36px;
-      padding: 0 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 13px;
+    .add-step-btn {
+      width: 100%;
+      margin-top: 4px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-2);
+      font-size: 13.5px;
       font-weight: 600;
-      cursor: pointer;
+    }
+    .add-step-btn:active {
+      background: var(--surface);
+      border-color: var(--amber-bd);
+      color: var(--amber);
+    }
+
+    /* Buttons */
+    .btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -676,204 +711,247 @@
       font-weight: 700;
     }
     .btn.soft-amber {
-      background: var(--amber-bg);
+      background: var(--amber-soft);
       border-color: var(--amber-bd);
       color: var(--amber);
     }
     .btn.soft-danger {
-      background: var(--danger-bg);
+      background: var(--danger-soft);
       border-color: var(--danger-bd);
       color: var(--danger);
     }
     .btn.sm {
-      height: 30px;
+      height: 32px;
       padding: 0 10px;
       font-size: 12px;
       border-radius: 8px;
     }
     .btn.full { width: 100%; }
 
-    .add-step-btn {
-      width: 100%;
-      margin-top: 4px;
+    /* Unified 40x40 Top-Right X Cancel Button */
+    .close-x-btn {
+      width: 40px;
       height: 40px;
-      border-radius: 11px;
-      border: 1px dashed var(--border-strong);
-      background: transparent;
-      color: var(--text-2);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 12px;
+      background: #2A211B;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0;
     }
-    .add-step-btn:active {
-      background: var(--surface-2);
-      color: var(--amber);
-      border-color: var(--amber-bd);
+    .close-x-btn:active {
+      background: #382C24;
+      transform: scale(0.95);
     }
 
     /* Tasting Notes */
-    .rating-list {
+    .score-grid {
       display: flex;
       flex-direction: column;
       gap: 9px;
       margin-bottom: 14px;
     }
-    .rating-row {
+    .score-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .rating-label {
-      font-size: 13px;
+    .score-label {
+      font-size: 13.5px;
+      font-weight: 600;
       color: var(--text-2);
-      width: 82px;
-      flex-shrink: 0;
+      min-width: 54px;
     }
-    .rating-dots {
+    .score-circles {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .r-dot {
-      width: 24px;
-      height: 24px;
+    .score-dot-btn {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface-2);
-      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
     }
-    .r-dot.filled {
+    .score-dot-btn.active {
       background: var(--amber);
       border-color: var(--amber);
+      color: #14100D;
     }
-    .r-score {
-      width: 26px;
-      text-align: right;
-      font-size: 12px;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-    .tags-wrap {
+    .chip-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 12px;
+    }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .chip-btn.active {
+      background: var(--amber-soft);
+      border-color: var(--amber-bd);
+      color: var(--amber);
+    }
+    .tag-add-row {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .mini-input {
+      width: 100%;
+      min-width: 0;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 11px;
+      color: var(--text);
+      outline: none;
+    }
+    .mini-input:focus {
+      border-color: var(--amber);
     }
     .memo-area {
       width: 100%;
-      min-height: 76px;
-      background: var(--surface-2);
+      min-height: 88px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
       color: var(--text);
-      resize: vertical;
       outline: none;
+      resize: none;
+      overflow: hidden;
+      display: block;
     }
-    .memo-area:focus { border-color: var(--amber-bd); }
+    .memo-area:focus {
+      border-color: var(--amber);
+      background: var(--input-bg);
+    }
 
-    /* AI Section */
-    .ai-actions {
+    /* AI Feedback Section */
+    .ai-note {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-2);
+      margin: 0 0 12px;
+    }
+    .ai-btn-row {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
-    .ai-card-box {
-      margin-top: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .ai-result-box {
+      margin-top: 10px;
       padding: 12px;
-      font-size: 13px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 13.5px;
       line-height: 1.6;
       color: var(--text);
       white-space: pre-wrap;
     }
-    .ai-fallback {
-      margin-top: 12px;
-      background: var(--blue-bg);
-      border: 1px solid var(--blue-bd);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 12.5px;
-      color: var(--blue-text);
-      line-height: 1.55;
-    }
-    .chat-log {
+    .ai-chat-wrap {
       margin-top: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+    .ai-chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       max-height: 240px;
       overflow-y: auto;
     }
-    .chat-msg {
+    .ai-bubble {
       padding: 9px 11px;
       border-radius: 11px;
-      font-size: 12.5px;
-      line-height: 1.5;
+      font-size: 13px;
+      line-height: 1.55;
       white-space: pre-wrap;
     }
-    .chat-msg.user {
-      background: var(--amber-bg);
+    .ai-bubble.user {
+      background: var(--amber-soft);
       border: 1px solid var(--amber-bd);
       color: var(--text);
       align-self: flex-end;
       max-width: 88%;
     }
-    .chat-msg.ai {
-      background: var(--surface-2);
+    .ai-bubble.model {
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
       align-self: flex-start;
-      max-width: 92%;
+      max-width: 94%;
     }
-    .chat-form {
-      margin-top: 8px;
+    .ai-chat-row {
       display: flex;
-      gap: 6px;
-    }
-    .chat-input {
-      flex: 1;
-      min-width: 0;
-      height: 38px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0 11px;
-      color: var(--text);
-      outline: none;
+      gap: 7px;
     }
 
-    /* Overlays, Drawers, Modals, Bottom Sheet */
-    .backdrop {
+    /* =====================================================================
+       OVERLAYS — STRICTLY display:none & pointer-events:none WHEN CLOSED
+       ===================================================================== */
+    .overlay-backdrop {
+      display: none;
+      pointer-events: none;
       position: fixed;
       inset: 0;
       z-index: 60;
       background: rgba(0, 0, 0, 0.72);
     }
+    .overlay-backdrop.is-open {
+      display: block;
+      pointer-events: auto;
+    }
 
     .drawer {
+      display: none;
+      pointer-events: none;
       position: fixed;
       top: 0;
       bottom: 0;
       left: 0;
       z-index: 70;
-      width: min(86vw, 330px);
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      display: flex;
+      width: min(88vw, 340px);
+      background: var(--card);
+      border-right: 1px solid var(--border-strong);
       flex-direction: column;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+    }
+    .drawer.is-open {
+      display: flex;
+      pointer-events: auto;
     }
     .drawer-head {
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
     .drawer-body {
       flex: 1;
@@ -884,21 +962,22 @@
       gap: 8px;
     }
     .log-item {
-      background: var(--surface-2);
+      width: 100%;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
-      cursor: pointer;
+      text-align: left;
     }
     .log-item.active {
       border-color: var(--amber-bd);
-      background: var(--amber-bg);
+      background: var(--amber-soft);
     }
     .log-item-title {
       font-size: 14px;
       font-weight: 700;
-      color: var(--text);
       margin-bottom: 2px;
+      color: var(--text);
     }
     .log-item-sub {
       font-size: 11.5px;
@@ -907,97 +986,37 @@
     .drawer-foot {
       padding: 12px;
       border-top: 1px solid var(--border);
+      background: var(--bg);
       display: flex;
       flex-direction: column;
       gap: 7px;
-      background: var(--bg);
     }
 
-    /* Center Modal */
-    .modal-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 85vh;
-      overflow-y: auto;
-    }
-    .modal-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0;
-    }
-    .modal-textarea {
-      width: 100%;
-      min-height: 170px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      color: var(--text);
-      font-size: 13px;
-      line-height: 1.5;
-      outline: none;
-    }
-
-    /* Color Picker Popover */
-    .color-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 8px 0;
-    }
-    .color-swatch {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-    }
-    .color-swatch.active {
-      border-color: #fff;
-      transform: scale(1.1);
-    }
-
-    /* Wheel Picker Bottom Sheet */
+    /* Bottom Sheet */
     .sheet-wrap {
+      display: none;
+      pointer-events: none;
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 80;
-      display: flex;
       justify-content: center;
-      pointer-events: none;
+    }
+    .sheet-wrap.is-open {
+      display: flex;
+      pointer-events: auto;
     }
     .sheet-panel {
       width: 100%;
       max-width: 560px;
-      background: var(--surface);
+      background: var(--card);
       border-top: 1px solid var(--border-strong);
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
       border-radius: 22px 22px 0 0;
-      padding-bottom: calc(14px + env(safe-area-inset-bottom));
-      pointer-events: auto;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      max-height: 82vh;
+      max-height: 85vh;
     }
     .sheet-handle {
       width: 38px;
@@ -1005,98 +1024,178 @@
       border-radius: 999px;
       background: var(--border-strong);
       margin: 10px auto 4px;
+      flex-shrink: 0;
     }
     .sheet-head {
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
     .sheet-title {
       font-size: 15.5px;
       font-weight: 700;
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .sheet-body {
-      padding: 14px 16px;
+      padding: 14px 15px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    /* Wheel Scroller */
+    /* Centered Modal */
+    .modal-wrap {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-wrap.is-open {
+      display: flex;
+      pointer-events: auto;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      flex: 1;
+      min-width: 0;
+    }
+    .modal-textarea {
+      width: 100%;
+      min-height: 180px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      outline: none;
+    }
+    .modal-textarea:focus {
+      border-color: var(--amber);
+    }
+
+    /* Bulletproof 2D Touch-Scroll Wheel Picker (Zero 3D transforms) */
     .wheel-viewport {
       position: relative;
       height: 220px;
-      background: var(--bg);
+      width: 100%;
+      overflow: hidden;
+      background: #16110E;
       border: 1px solid var(--border);
       border-radius: 14px;
-      overflow: hidden;
+    }
+    .wheel-highlight {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      top: 88px;
+      height: 44px;
+      left: 10px;
+      right: 10px;
+      border-radius: 10px;
+      background: rgba(230, 169, 98, 0.14);
+      border: 1px solid rgba(230, 169, 98, 0.45);
     }
     .wheel-scroller {
-      height: 100%;
+      position: relative;
+      z-index: 2;
+      height: 220px;
+      width: 100%;
       overflow-y: auto;
-      scroll-snap-type: y mandatory;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
+      scroll-snap-type: y mandatory;
       scrollbar-width: none;
-      padding: 88px 0;
-      user-select: none;
-      -webkit-user-select: none;
+      display: flex;
+      flex-direction: column;
     }
-    .wheel-scroller::-webkit-scrollbar { display: none; }
-    .wheel-item {
+    .wheel-scroller::-webkit-scrollbar {
+      display: none;
+    }
+    .wheel-spacer {
+      height: 88px;
+      flex: 0 0 88px;
+      width: 100%;
+      pointer-events: none;
+    }
+    .wheel-option {
       height: 44px;
+      min-height: 44px;
+      flex: 0 0 44px;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       scroll-snap-align: center;
-      font-size: 16px;
+      background: transparent;
+      border: none;
+      padding: 0 16px;
+      color: #9F9186;
+      font-size: 15px;
       font-weight: 500;
-      color: var(--text-2);
-      padding: 0 18px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      cursor: pointer;
     }
-    .wheel-item.selected {
-      color: var(--text);
+    .wheel-option.is-selected {
+      color: #FFF7EE;
+      font-size: 17px;
       font-weight: 700;
-    }
-    .wheel-lens {
-      position: absolute;
-      top: 88px;
-      left: 10px;
-      right: 10px;
-      height: 44px;
-      border-top: 1px solid var(--amber-bd);
-      border-bottom: 1px solid var(--amber-bd);
-      background: rgba(224, 169, 109, 0.08);
-      border-radius: 8px;
-      pointer-events: none;
-      z-index: 2;
     }
     .wheel-fade-top, .wheel-fade-bottom {
       position: absolute;
       left: 0;
       right: 0;
-      height: 82px;
-      pointer-events: none;
+      height: 48px;
       z-index: 3;
+      pointer-events: none;
     }
     .wheel-fade-top {
       top: 0;
-      background: linear-gradient(to bottom, #14100D 15%, rgba(20,16,13,0));
+      background: linear-gradient(to bottom, #16110E, transparent);
     }
     .wheel-fade-bottom {
       bottom: 0;
-      background: linear-gradient(to top, #14100D 15%, rgba(20,16,13,0));
+      background: linear-gradient(to top, #16110E, transparent);
     }
 
-    /* Manage List */
+    /* Preset Manage List */
     .manage-list {
       display: flex;
       flex-direction: column;
@@ -1105,7 +1204,7 @@
     .manage-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 8px 10px;
       background: var(--bg);
       border: 1px solid var(--border);
@@ -1118,232 +1217,371 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      color: var(--text);
+      background: transparent;
+      border: none;
+      text-align: left;
+      padding: 4px 0;
+    }
+    .manage-name.active {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    /* Fine-tune & Water editor */
+    .nudge-row {
+      display: flex;
+      gap: 7px;
+    }
+    .nudge-btn {
+      flex: 1;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .nudge-btn:active {
+      background: var(--amber-soft);
+      border-color: var(--amber-bd);
+      color: var(--amber);
+    }
+    .water-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .mini-field label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .water-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+    .water-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       cursor: pointer;
     }
-    .manage-name.active { color: var(--amber); font-weight: 700; }
-    .drag-handle {
-      width: 30px;
-      height: 30px;
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Dot Color Picker */
+    .color-row {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       justify-content: center;
-      color: var(--text-muted);
-      cursor: grab;
-      touch-action: none;
-      flex-shrink: 0;
+      gap: 14px;
+      padding: 8px 0;
+    }
+    .color-swatch {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      padding: 0;
+    }
+    .color-swatch.active {
+      border-color: #FFFFFF;
+      transform: scale(1.1);
     }
 
     /* Toast */
     .toast-wrap {
+      display: none;
+      pointer-events: none;
       position: fixed;
       left: 50%;
       bottom: calc(20px + env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      z-index: 100;
+      z-index: 120;
       width: calc(100% - 28px);
       max-width: 460px;
       background: #2B211A;
       border: 1px solid var(--amber-bd);
       color: var(--text);
       padding: 10px 14px;
-      border-radius: 12px;
+      border-radius: 13px;
       font-size: 13px;
-      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
     }
-
-    /* Diagnostic Error Card */
-    .error-banner {
-      margin: 14px;
-      padding: 14px;
-      border-radius: 14px;
-      background: #2B1816;
-      border: 1px solid var(--danger-bd);
-      color: #F7D8D3;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .error-banner pre {
-      background: rgba(0, 0, 0, 0.3);
-      padding: 8px;
-      border-radius: 8px;
-      font-size: 11px;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      margin: 8px 0;
+    .toast-wrap.is-open {
+      display: flex;
+      pointer-events: auto;
     }
   </style>
 </head>
 <body>
-  <div id="app" class="app-shell">
-    <!-- Static initial fallback shell (즉시 화면에 표시되어 검은 화면 방지) -->
+  <!-- Error Diagnostic Card -->
+  <div id="error-card" class="error-card" role="alert">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <strong id="error-title" style="font-size:14px">실행 오류가 발생했습니다</strong>
+      <button type="button" id="btn-error-close" class="close-x-btn" aria-label="오류 안내 닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <pre id="error-detail"></pre>
+    <button type="button" id="btn-error-reset" class="btn sm soft-danger">저장 데이터 초기화 후 복구</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sticky Header -->
     <header class="app-header">
-      <button id="btn-menu" class="icon-btn" type="button" aria-label="일지 목록 열기">
+      <button type="button" id="btn-menu" class="icon-btn" aria-label="일지 목록 열기">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
-      <div class="header-center" id="header-center">
+
+      <div class="header-center">
         <div class="header-meta-row">
-          <span class="header-date">불러오는 중...</span>
-          <span class="save-pill">준비</span>
+          <input id="hdr-date" class="header-date-input" type="text" inputmode="numeric" aria-label="추출 날짜" placeholder="YYYY-MM-DD" />
+          <span id="save-pill" class="save-pill">저장됨</span>
         </div>
-        <div class="header-title">Brew Log — 스페셜티 커피 브루잉 일지</div>
+        <input id="hdr-title" class="header-title-input" type="text" aria-label="일지 제목" placeholder="브루잉 제목 입력" />
       </div>
+
       <div class="header-actions">
-        <button id="btn-copy-top" class="icon-btn accent" type="button" aria-label="제미나이 질문용 복사" title="제미나이 질문용 복사">
+        <button type="button" id="btn-copy-top" class="icon-btn accent" aria-label="제미나이 질문용 복사" title="제미나이 질문용 복사">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         </button>
-        <button id="btn-dup-top" class="icon-btn" type="button" aria-label="현재 일지 복제" title="복제">
+        <button type="button" id="btn-dup-top" class="icon-btn" aria-label="현재 일지 복제" title="복제">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><path d="M4 15H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg>
         </button>
-        <button id="btn-del-top" class="icon-btn danger" type="button" aria-label="현재 일지 삭제" title="삭제">
+        <button type="button" id="btn-del-top" class="icon-btn danger" aria-label="현재 일지 삭제" title="삭제">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
         </button>
       </div>
     </header>
 
-    <div id="error-box" class="error-banner" hidden></div>
-
     <main class="main-content">
-      <!-- Tip Banner -->
-      <div id="tip-banner" class="tip-banner">
-        <div class="tip-banner-left">
-          <span class="tip-dot"></span>
-          <span>원하는 항목을 터치하면 그 자리에서 바로 편집됩니다</span>
-        </div>
-        <button id="btn-close-tip" class="tip-close" type="button" aria-label="안내 닫기">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-
       <!-- RECIPE SPECS -->
       <section class="card">
-        <div id="specs-toggle" class="card-header">
+        <button type="button" id="specs-toggle" class="card-header-btn" aria-expanded="true">
           <div class="card-header-left">
             <span class="card-eyebrow">RECIPE SPECS</span>
             <span id="ratio-pill" class="ratio-pill">1:15</span>
           </div>
-          <svg id="specs-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted)"><path d="M6 9l6 6 6-6"/></svg>
+          <svg id="specs-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);transition:transform 0.15s ease"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="specs-body" class="card-body">
+          <div class="spec-grid">
+            <!-- Full-width Bean -->
+            <label class="spec-card full" for="spec-bean">
+              <div class="spec-label-row"><span>원두</span></div>
+              <input id="spec-bean" class="spec-native-input" type="text" placeholder="원두 이름 입력" />
+            </label>
+
+            <!-- 1) Roast | 2) Dripper -->
+            <button type="button" class="spec-card picker-btn" data-action="open-wheel" data-cat="roast">
+              <div class="spec-label-row">
+                <span>로스팅/가공</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>
+              </div>
+              <div id="val-roast" class="spec-value-text">미디엄 라이트</div>
+            </button>
+
+            <button type="button" class="spec-card picker-btn" data-action="open-wheel" data-cat="dripper">
+              <div class="spec-label-row">
+                <span>드리퍼</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>
+              </div>
+              <div id="val-dripper" class="spec-value-text">하리오 스위치</div>
+            </button>
+
+            <!-- 3) Grinder | 4) Grind Size -->
+            <button type="button" class="spec-card picker-btn" data-action="open-wheel" data-cat="grinder">
+              <div class="spec-label-row">
+                <span>그라인더</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>
+              </div>
+              <div id="val-grinder" class="spec-value-text">타임모어 C3S</div>
+            </button>
+
+            <button type="button" class="spec-card picker-btn" id="btn-open-grind">
+              <div class="spec-label-row">
+                <span>분쇄도</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              </div>
+              <div id="val-grind" class="spec-value-text">18 클릭</div>
+            </button>
+
+            <!-- 5) Dose | 6) Total Water -->
+            <label class="spec-card" for="spec-dose">
+              <div class="spec-label-row"><span>원두량</span></div>
+              <div class="spec-input-row">
+                <input id="spec-dose" class="spec-native-input" type="text" inputmode="decimal" placeholder="20" />
+                <span class="spec-unit">g</span>
+              </div>
+            </label>
+
+            <label class="spec-card" for="spec-water">
+              <div class="spec-label-row"><span>총 물량</span></div>
+              <div class="spec-input-row">
+                <input id="spec-water" class="spec-native-input" type="text" inputmode="decimal" placeholder="300" />
+                <span class="spec-unit">g</span>
+              </div>
+            </label>
+
+            <!-- 7) Water Temp | 8) Auto Ratio -->
+            <label class="spec-card" for="spec-temp">
+              <div class="spec-label-row"><span>물 온도</span></div>
+              <div class="spec-input-row">
+                <input id="spec-temp" class="spec-native-input" type="text" inputmode="decimal" placeholder="90" />
+                <span class="spec-unit">°C</span>
+              </div>
+            </label>
+
+            <div class="spec-card ratio-card">
+              <div class="spec-label-row"><span style="color:var(--amber)">추출 비율 (자동)</span></div>
+              <div id="val-ratio" class="spec-value-text">1:15</div>
+            </div>
+          </div>
         </div>
-        <div id="specs-body" class="card-body"></div>
       </section>
 
       <!-- BREW TIMELINE -->
       <section class="card timeline-card">
-        <div class="timeline-header">
+        <div class="timeline-head">
           <span class="card-eyebrow">BREW TIMELINE</span>
-          <span style="font-size:11px;color:var(--text-muted)">터치 즉시 편집</span>
+          <span style="font-size:11px;color:var(--muted)">터치 즉시 편집</span>
         </div>
-        <div id="timeline-list" class="timeline-list"></div>
-        <button id="btn-add-step" class="add-step-btn" type="button">+ 단계 추가</button>
+        <div id="timeline-list"></div>
+        <button type="button" id="btn-add-step" class="add-step-btn">+ 단계 추가</button>
       </section>
 
-      <!-- TASTING NOTES -->
+      <!-- TASTING & NOTES -->
       <section class="card">
-        <div class="card-header" style="cursor:default">
-          <span class="card-eyebrow">TASTING NOTES</span>
-        </div>
-        <div id="tasting-body" class="card-body"></div>
-      </section>
-
-      <!-- AI BARISTA FEEDBACK -->
-      <section class="card">
-        <div class="card-header" style="cursor:default">
-          <span class="card-eyebrow">AI BARISTA FEEDBACK</span>
+        <div class="card-header">
+          <span class="card-eyebrow">TASTING &amp; NOTES</span>
         </div>
         <div class="card-body">
-          <div class="ai-actions">
-            <button id="btn-ai-feedback" class="btn primary" type="button" style="flex:1">AI 바리스타 피드백 받기</button>
+          <div id="score-grid" class="score-grid"></div>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:7px;font-weight:600">향미 태그</div>
+          <div id="flavor-chips" class="chip-row"></div>
+          <div class="tag-add-row">
+            <input id="custom-tag-input" class="mini-input" type="text" placeholder="직접 향미 태그 추가 (예: 복숭아)" />
+            <button type="button" id="btn-add-tag" class="btn soft-amber" style="flex-shrink:0">추가</button>
           </div>
-          <div class="ai-actions" style="margin-top:8px">
-            <button id="btn-copy-prompt" class="btn soft-amber" type="button" style="flex:1">제미나이 질문용 복사</button>
-            <button id="btn-preview-prompt" class="btn" type="button">미리보기</button>
+          <textarea id="tasting-memo" class="memo-area" placeholder="향미, 밸런스, 다음에 조정하고 싶은 분쇄도·온도·시간을 자유롭게 적어보세요..."></textarea>
+        </div>
+      </section>
+
+      <!-- AI BARISTA FEEDBACK & PROMPT COPY -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-eyebrow">AI 바리스타 피드백</span>
+        </div>
+        <div class="card-body">
+          <p class="ai-note">
+            현재 일지의 원두, 기구, 그라인더·분쇄도, 비율, 타임라인, 테이스팅 점수와 메모를 바탕으로 추출 진단과 다음 조정안을 받아보거나, 제미나이 채팅용으로 한 번에 복사할 수 있습니다.
+          </p>
+          <div class="ai-btn-row">
+            <button type="button" id="btn-copy-prompt" class="btn primary" style="flex:1">제미나이 질문용 레시피 복사</button>
+            <button type="button" id="btn-preview-prompt" class="btn">미리보기</button>
           </div>
-          <div id="ai-output"></div>
-          <div id="ai-chat-wrap" hidden>
-            <div id="chat-log" class="chat-log"></div>
-            <form id="chat-form" class="chat-form">
-              <input id="chat-input" class="chat-input" type="text" placeholder="레시피에 대해 더 물어보기..." />
-              <button class="btn soft-amber" type="submit">전송</button>
-            </form>
+          <button type="button" id="btn-ai-feedback" class="btn soft-amber full">AI 바리스타 피드백 받기</button>
+          <div id="ai-result" class="ai-result-box" hidden></div>
+          <div id="ai-chat-wrap" class="ai-chat-wrap" hidden>
+            <div id="ai-chat-log" class="ai-chat-log"></div>
+            <div class="ai-chat-row">
+              <input id="ai-chat-input" class="mini-input" type="text" placeholder="이어서 질문하기 (예: 분쇄도를 2클릭 낮추면?)" />
+              <button type="button" id="btn-ai-send" class="btn primary" style="flex-shrink:0">전송</button>
+            </div>
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Overlays (모든 오버레이는 기본 hidden) -->
-  <div id="backdrop" class="backdrop" hidden></div>
+  <!-- Shared Backdrop -->
+  <div id="overlay-backdrop" class="overlay-backdrop" data-action="close-overlay"></div>
 
-  <!-- Logs Drawer -->
-  <aside id="logs-drawer" class="drawer" hidden>
+  <!-- 1. Side Drawer -->
+  <aside id="overlay-drawer" class="drawer" aria-label="브루잉 일지">
     <div class="drawer-head">
-      <strong style="font-size:15px">저장된 브루잉 일지</strong>
-      <button id="btn-close-drawer" class="icon-btn" type="button" aria-label="닫기" style="width:32px;height:32px;min-width:32px">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      <strong style="font-size:16px;flex:1;min-width:0">브루잉 일지</strong>
+      <button type="button" class="close-x-btn" data-action="close-overlay" aria-label="변경 없이 닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="drawer-body">
-      <button id="btn-new-log" class="btn soft-amber full" type="button">+ 새 브루잉 일지</button>
+      <button type="button" id="btn-new-log" class="btn soft-amber full">+ 새 일지 만들기</button>
       <div id="drawer-log-list" style="display:flex;flex-direction:column;gap:8px;margin-top:4px"></div>
     </div>
     <div class="drawer-foot">
-      <div style="font-size:11px;color:var(--text-muted);font-weight:700;letter-spacing:0.08em">JSON 백업 (v2 · 기구 목록 포함)</div>
-      <button id="btn-export-json" class="btn full" type="button">JSON 백업 저장 (내보내기)</button>
+      <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0.06em">JSON 백업 v2 (프리셋 포함)</div>
+      <button type="button" id="btn-export-json" class="btn full">JSON 백업 저장 (내보내기)</button>
       <div style="display:flex;gap:6px">
-        <button id="btn-copy-backup" class="btn sm" type="button" style="flex:1">백업 코드 복사</button>
-        <button id="btn-import-text" class="btn sm" type="button" style="flex:1">텍스트로 복원</button>
+        <button type="button" id="btn-copy-backup" class="btn sm" style="flex:1">백업 코드 직접 복사</button>
+        <button type="button" id="btn-import-text" class="btn sm" style="flex:1">텍스트로 복원</button>
       </div>
       <label class="btn full" style="cursor:pointer">
-        JSON 백업 불러오기 (복원)
+        JSON 백업 불러오기
         <input id="input-import-file" type="file" accept=".json,application/json" hidden />
       </label>
-      <button id="btn-reset-sample" class="btn sm soft-danger full" type="button">초기 샘플 복원</button>
     </div>
   </aside>
 
-  <!-- Wheel Picker Bottom Sheet -->
-  <div id="wheel-sheet" class="sheet-wrap" hidden>
+  <!-- 2. Wheel Picker Bottom Sheet -->
+  <div id="overlay-wheel" class="sheet-wrap" aria-label="항목 선택">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <span id="wheel-title" class="sheet-title">선택</span>
-        <div style="display:flex;gap:6px">
-          <button id="btn-wheel-manage" class="btn sm" type="button">목록 관리</button>
-          <button id="btn-wheel-cancel" class="btn sm" type="button">취소</button>
-          <button id="btn-wheel-confirm" class="btn sm primary" type="button">확인</button>
-        </div>
+        <button type="button" id="btn-wheel-manage" class="btn sm">목록 관리</button>
+        <button type="button" class="close-x-btn" data-action="close-overlay" aria-label="변경 없이 닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
       <div id="wheel-body-picker" class="sheet-body">
-        <div style="text-align:center;font-size:11.5px;color:var(--text-muted)">위아래로 드래그해서 선택하세요</div>
+        <div style="text-align:center;font-size:12px;color:var(--muted)">위아래로 스크롤하거나 항목을 터치하세요</div>
         <div class="wheel-viewport">
-          <div class="wheel-fade-top"></div>
-          <div class="wheel-lens"></div>
-          <div class="wheel-fade-bottom"></div>
+          <div class="wheel-highlight"></div>
           <div id="wheel-scroller" class="wheel-scroller"></div>
+          <div class="wheel-fade-top"></div>
+          <div class="wheel-fade-bottom"></div>
         </div>
-        <form id="wheel-add-form" style="display:flex;gap:8px">
-          <input id="wheel-add-input" class="chat-input" type="text" placeholder="새 항목 입력" />
-          <button class="btn soft-amber" type="submit">+ 추가</button>
-        </form>
+        <div style="display:flex;gap:8px">
+          <input id="wheel-add-input" class="mini-input" type="text" placeholder="새 항목 입력" style="flex:1;height:40px" />
+          <button type="button" id="btn-wheel-add" class="btn soft-amber" style="flex-shrink:0">+ 추가</button>
+        </div>
+        <button type="button" id="btn-wheel-confirm" class="btn primary full">선택 완료</button>
       </div>
       <div id="wheel-body-manage" class="sheet-body" hidden>
-        <div style="font-size:11.5px;color:var(--text-muted)">⋮⋮ 드래그 또는 ↑/↓ 버튼으로 순서를 바꾸고 삭제할 수 있습니다.</div>
+        <div style="font-size:12px;color:var(--muted)">▲ / ▼ 버튼으로 순서를 바꾸거나 불필요한 항목을 삭제하세요.</div>
         <div id="wheel-manage-list" class="manage-list"></div>
       </div>
     </div>
   </div>
 
-  <!-- Generic Modal -->
-  <div id="modal-wrap" class="modal-wrap" hidden>
-    <div class="modal-card" id="modal-card"></div>
+  <!-- 3. Generic Bottom Sheet (Grind Fine-Tune / Water Bar Edit) -->
+  <div id="overlay-sheet" class="sheet-wrap">
+    <div id="sheet-panel" class="sheet-panel"></div>
+  </div>
+
+  <!-- 4. Centered Modal (Step Options, Dot Color, Preview, Manual Copy, Restore, Delete Confirm) -->
+  <div id="overlay-modal" class="modal-wrap">
+    <div id="modal-card" class="modal-card"></div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="toast-wrap" hidden>
+  <div id="toast" class="toast-wrap" role="status" aria-live="polite">
     <span id="toast-text"></span>
-    <button id="toast-undo" class="btn sm soft-amber" type="button" hidden>되돌리기</button>
+    <button type="button" id="toast-undo" class="btn sm soft-amber" hidden>되돌리기</button>
   </div>
 
   <script>
@@ -1351,153 +1589,54 @@
       'use strict';
 
       // =====================================================================
-      // 1. SAFE STORAGE & GLOBAL ERROR HANDLERS (검은 화면 방지)
+      // 1. CONSTANTS & HELPERS
       // =====================================================================
       var STORAGE_KEY = 'brew_log_app_v2';
-      var PRESETS_KEY = 'brew_log_presets_v2';
-      var TIP_KEY = 'brew_log_tip_hidden_v2';
-      var memoryFallback = {};
+      var LEGACY_KEYS = ['brew_log_app_v1', 'brewLogData', 'brewLogs', 'brew-log-data'];
+      var WHEEL_ROW_H = 44;
+      var CLOSE_X_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
 
-      function safeGetItem(key) {
-        try {
-          if (window.localStorage) return window.localStorage.getItem(key);
-        } catch (e) {}
-        return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
-      }
-
-      function safeSetItem(key, value) {
-        memoryFallback[key] = String(value);
-        try {
-          if (window.localStorage) window.localStorage.setItem(key, String(value));
-        } catch (e) {}
-      }
-
-      function safeRemoveItem(key) {
-        delete memoryFallback[key];
-        try {
-          if (window.localStorage) window.localStorage.removeItem(key);
-        } catch (e) {}
-      }
-
-      function showDiagnosticError(title, detail) {
-        var box = document.getElementById('error-box');
-        if (!box) return;
-        box.hidden = false;
-        box.innerHTML =
-          '<strong>' + esc(title) + '</strong>' +
-          '<pre>' + esc(String(detail || '알 수 없는 오류')) + '</pre>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-            '<button type="button" id="err-retry-btn" class="btn sm">재시도</button>' +
-            '<button type="button" id="err-reset-btn" class="btn sm soft-danger">저장 데이터 초기화 후 복구</button>' +
-          '</div>';
-        var rBtn = document.getElementById('err-retry-btn');
-        var xBtn = document.getElementById('err-reset-btn');
-        if (rBtn) rBtn.onclick = function () { box.hidden = true; renderAll(); };
-        if (xBtn) xBtn.onclick = function () {
-          safeRemoveItem(STORAGE_KEY);
-          safeRemoveItem(PRESETS_KEY);
-          box.hidden = true;
-          initData(true);
-          renderAll();
-          showToast('저장 데이터를 초기화하고 기본 샘플로 복구했습니다.');
-        };
-      }
-
-      window.onerror = function (msg, src, line, col) {
-        showDiagnosticError('앱 실행 중 오류가 발생했습니다.', msg + ' (L' + line + ':' + col + ')');
-      };
-      window.addEventListener('unhandledrejection', function (e) {
-        var reason = e && e.reason ? (e.reason.message || String(e.reason)) : 'Promise 오류';
-        showDiagnosticError('비동기 작업 중 오류가 발생했습니다.', reason);
-      });
-
-      // =====================================================================
-      // 2. DEFAULTS & CONSTANTS
-      // =====================================================================
       var DEFAULT_PRESETS = {
-        roasts: ['라이트', '미디엄 라이트', '미디엄', '미디엄 다크', '다크', '워시드', '내추럴', '허니', '무산소 발효'],
-        drippers: ['하리오 스위치', '하리오 V60', '칼리타 웨이브', '클레버 드리퍼', '오리가미', '에어로프레스'],
-        grinders: ['타임모어 C3S', '타임모어 C2', '코만단테 C40', '킹그라인더 K6', '바라짜 앙코르 ESP']
+        roast: ['라이트', '미디엄 라이트', '미디엄', '미디엄 다크', '다크', '워시드', '내추럴', '허니', '무산소 발효'],
+        dripper: ['하리오 스위치', '하리오 V60', '칼리타 웨이브', '오리가미', '클레버', '에어로프레스', '케멕스', '코노'],
+        grinder: ['타임모어 C3S', '코만단테 C40', '1Zpresso K-Ultra', '1Zpresso ZP6', '킹그라인더 K6', '바라짜 앙코르 ESP', '펠로우 오드 2', '니체 제로']
       };
 
-      var PRESET_LABELS = {
-        roasts: { field: 'roast', title: '로스팅/가공 선택', placeholder: '예: 라이트 · 애너로빅' },
-        drippers: { field: 'dripper', title: '드리퍼 선택', placeholder: '예: 오리가미 S' },
-        grinders: { field: 'grinder', title: '그라인더 선택', placeholder: '예: 1Zpresso K-Ultra' }
+      var PRESET_META = {
+        roast: { title: '로스팅/가공 선택', placeholder: '예: 워시드 라이트' },
+        dripper: { title: '드리퍼 선택', placeholder: '예: 오리가미 S' },
+        grinder: { title: '그라인더 선택', placeholder: '예: 타임모어 C3S' }
       };
 
       var GRIND_UNITS = ['클릭', '눈금', 'μm', '없음'];
+
       var DOT_COLORS = [
-        { id: 'amber', hex: '#E0A96D' },
-        { id: 'mint', hex: '#64C49B' },
-        { id: 'blue', hex: '#6EA8DC' },
-        { id: 'violet', hex: '#B18CD9' },
-        { id: 'taupe', hex: '#9C8A7A' }
+        { id: 'amber', hex: '#E6A962', name: '앰버' },
+        { id: 'mint', hex: '#46B890', name: '민트' },
+        { id: 'blue', hex: '#5B9BD5', name: '블루' },
+        { id: 'purple', hex: '#A77BCA', name: '퍼플' },
+        { id: 'brown', hex: '#9D7A62', name: '브라운' },
+        { id: 'coral', hex: '#E07A68', name: '코랄' }
       ];
-      var TASTING_KEYS = [
-        { key: 'sweetness', label: '단맛' },
+
+      var SCORE_DIMS = [
         { key: 'acidity', label: '산미' },
-        { key: 'bitterness', label: '쓴맛/잡미' },
-        { key: 'body', label: '바디감' },
+        { key: 'sweetness', label: '단맛' },
+        { key: 'body', label: '바디' },
+        { key: 'cleancup', label: '클린컵' },
         { key: 'balance', label: '밸런스' }
       ];
-      var FLAVOR_TAGS = ['화사한 향', '떫음/아스트린전시', '클린컵', '여운 좋음', '과소추출', '과다추출', '베리/과일향', '플로럴'];
 
-      function createSampleLog() {
-        return {
-          id: 'sample-hario-switch-1',
-          date: '2026-12-30',
-          title: '모모스커피 보랏빛 향기',
-          updatedAt: new Date().toISOString(),
-          specs: {
-            bean: '모모스커피 보랏빛 향기',
-            roast: '미디엄 라이트',
-            dripper: '하리오 스위치',
-            grinder: '타임모어 C3S',
-            grindValue: 18,
-            grindUnit: '클릭',
-            dose: 20,
-            water: 300,
-            temp: 90
-          },
-          timeline: [
-            { id: 's1', time: '00:00', color: 'amber', badge: 'Closed', title: '뜸들이기', water: 40, approx: true, twoTone: false, done: false, desc: '원두 2배 분량 · 90°C 뜨거운 물', callout: '' },
-            { id: 's2', time: '뜸 후', color: 'mint', badge: 'Open', title: '1차 추출', water: 120, approx: false, twoTone: false, done: false, desc: '전체의 40% · 90°C 뜨거운 물', callout: '' },
-            { id: 's3', time: '01:30', color: 'mint', badge: '', title: '2차 추출', water: 200, approx: false, twoTone: false, done: false, desc: '', callout: '바로 주전자에 찬물 200g 또는 상온수 300g 추가\n→ 온도를 70–80°C로 낮추기' },
-            { id: 's4', time: '02:10', color: 'blue', badge: 'Closed', title: '낮아진 온도로 붓기', water: 300, approx: false, twoTone: true, done: true, desc: '70–80°C 물 100g · 침지로 잡미 차단', callout: '' },
-            { id: 's5', time: '02:45', color: 'violet', badge: 'Open', title: '스위치 열기', water: null, approx: false, twoTone: false, done: false, desc: '침지 종료 · 드립으로 마무리', callout: '' },
-            { id: 's6', time: '~03:30', color: 'taupe', badge: '', title: '드로다운 완료', isDrawdown: true, goalTime: '~3:30', goalLabel: '총 추출 목표', goalNote: '* 시간은 참고 사항 · 맛이 가장 중요한 기준', water: null, desc: '', callout: '' }
-          ],
-          tasting: {
-            sweetness: 4,
-            acidity: 4,
-            bitterness: 2,
-            body: 3,
-            balance: 4,
-            tags: ['화사한 향', '클린컵'],
-            memo: '온도를 낮춰 침지하니 끝맛 떫음이 확 줄고 단맛이 깔끔하게 남았다.'
-          },
-          aiFeedback: '',
-          chat: []
-        };
+      var DEFAULT_TAGS = ['플로럴', '베리', '포도', '자두', '시트러스', '초콜릿', '견과류', '꿀', '떫음', '쓴맛'];
+
+      function $(id) {
+        return document.getElementById(id);
       }
 
-      // =====================================================================
-      // 3. STATE & DEFENSIVE v1 -> v2 MIGRATION
-      // =====================================================================
-      var state = {
-        logs: [],
-        presets: clone(DEFAULT_PRESETS),
-        currentId: null,
-        specsCollapsed: false,
-        editing: null, // { zone, field, idx }
-        wheelCat: null,
-        wheelManage: false,
-        wheelIndex: 0,
-        wheelDraftVal: '',
-        undo: null,
-        undoTimer: null
-      };
+      function on(id, evt, fn) {
+        var el = $(id);
+        if (el) el.addEventListener(evt, fn);
+      }
 
       function clone(obj) {
         return JSON.parse(JSON.stringify(obj));
@@ -1512,136 +1651,322 @@
           .replace(/'/g, '&#39;');
       }
 
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
       function dotHex(id) {
         for (var i = 0; i < DOT_COLORS.length; i++) {
           if (DOT_COLORS[i].id === id) return DOT_COLORS[i].hex;
         }
-        return '#E0A96D';
+        return '#E6A962';
       }
 
-      function getCurrentLog() {
-        for (var i = 0; i < state.logs.length; i++) {
-          if (state.logs[i].id === state.currentId) return state.logs[i];
+      function autoResize(el) {
+        if (!el) return;
+        el.style.height = 'auto';
+        el.style.height = Math.max(28, el.scrollHeight) + 'px';
+      }
+
+      function modalHeadHtml(title) {
+        return '<div class="modal-head">' +
+          '<h3 class="modal-title">' + esc(title) + '</h3>' +
+          '<button type="button" class="close-x-btn" data-action="close-overlay" aria-label="변경 없이 닫기">' + CLOSE_X_SVG + '</button>' +
+        '</div>';
+      }
+
+      function sheetHeadHtml(title) {
+        return '<div class="sheet-handle"></div>' +
+          '<div class="sheet-head">' +
+            '<span class="sheet-title">' + esc(title) + '</span>' +
+            '<button type="button" class="close-x-btn" data-action="close-overlay" aria-label="변경 없이 닫기">' + CLOSE_X_SVG + '</button>' +
+          '</div>';
+      }
+
+      // =====================================================================
+      // 2. SAFE STORAGE & ERROR DIAGNOSTICS
+      // =====================================================================
+      var memStore = {};
+
+      function safeGet(key) {
+        try {
+          if (window.localStorage) return window.localStorage.getItem(key);
+        } catch (e) {}
+        return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+      }
+
+      function safeSet(key, val) {
+        memStore[key] = String(val);
+        try {
+          if (window.localStorage) window.localStorage.setItem(key, String(val));
+        } catch (e) {}
+      }
+
+      function safeRemove(key) {
+        delete memStore[key];
+        try {
+          if (window.localStorage) window.localStorage.removeItem(key);
+        } catch (e) {}
+      }
+
+      function showErrorCard(title, detail) {
+        var card = $('error-card');
+        var tEl = $('error-title');
+        var dEl = $('error-detail');
+        if (!card || !tEl || !dEl) return;
+        tEl.textContent = title || '실행 오류가 발생했습니다';
+        dEl.textContent = String(detail || '알 수 없는 오류');
+        card.classList.add('is-open');
+      }
+
+      function hideErrorCard() {
+        var card = $('error-card');
+        if (card) card.classList.remove('is-open');
+      }
+
+      window.onerror = function (msg, src, line, col) {
+        showErrorCard('실행 오류가 발생했습니다', String(msg) + ' (L' + line + ':' + col + ')');
+      };
+
+      window.onunhandledrejection = function (e) {
+        var reason = e && e.reason ? (e.reason.message || String(e.reason)) : '비동기 오류';
+        showErrorCard('비동기 오류가 발생했습니다', reason);
+      };
+
+      // =====================================================================
+      // 3. STATE & SAMPLE DATA
+      // =====================================================================
+      var state = {
+        logs: [],
+        presets: clone(DEFAULT_PRESETS),
+        currentId: '',
+        specsCollapsed: false,
+        activeOverlayId: null,
+        saveTimer: null,
+        toastTimer: null,
+        pendingUndo: null,
+        wheelCat: null,
+        wheelIndex: 0,
+        wheelManage: false,
+        wheelRaf: 0,
+        aiHistory: []
+      };
+
+      function createSampleLog() {
+        return {
+          id: 'sample-momos-switch',
+          date: '2026-12-30',
+          title: '모모스커피 보랏빛 향기',
+          updatedAt: new Date().toISOString(),
+          specs: {
+            bean: '모모스커피 보랏빛 향기',
+            roast: '미디엄 라이트',
+            dripper: '하리오 스위치',
+            grinder: '타임모어 C3S',
+            grindValue: '18',
+            grindUnit: '클릭',
+            dose: '20',
+            water: '300',
+            temp: '90'
+          },
+          timeline: [
+            {
+              id: 'st-1', time: '00:00', color: 'amber', badge: 'Closed', title: '뜸들이기',
+              hasWater: true, water: '40', approx: true, twoTone: false, twoToneFrom: '', done: false,
+              desc: '원두 2배 분량 · 90°C 뜨거운 물',
+              hasCallout: false, callout: '',
+              hasTarget: false, targetTime: '~3:30', targetLabel: '총 추출 목표', targetNote: '* 시간은 참고 사항 · 맛이 가장 중요한 기준'
+            },
+            {
+              id: 'st-2', time: '뜸 후', color: 'mint', badge: 'Open', title: '1차 추출',
+              hasWater: true, water: '120', approx: false, twoTone: false, twoToneFrom: '', done: false,
+              desc: '전체의 40% · 90°C 뜨거운 물',
+              hasCallout: false, callout: '',
+              hasTarget: false, targetTime: '~3:30', targetLabel: '총 추출 목표', targetNote: '* 시간은 참고 사항 · 맛이 가장 중요한 기준'
+            },
+            {
+              id: 'st-3', time: '01:30', color: 'mint', badge: '', title: '2차 추출',
+              hasWater: true, water: '200', approx: false, twoTone: false, twoToneFrom: '', done: false,
+              desc: '',
+              hasCallout: true, callout: '바로 주전자에 찬물 200g 또는 상온수 300g 추가\n→ 온도를 70-80°C로 낮추기',
+              hasTarget: false, targetTime: '~3:30', targetLabel: '총 추출 목표', targetNote: '* 시간은 참고 사항 · 맛이 가장 중요한 기준'
+            },
+            {
+              id: 'st-4', time: '02:10', color: 'blue', badge: 'Closed', title: '낮아진 온도로 붓기',
+              hasWater: true, water: '300', approx: false, twoTone: true, twoToneFrom: '200', done: true,
+              desc: '70-80°C 물 100g · 침지로 잡미 차단',
+              hasCallout: false, callout: '',
+              hasTarget: false, targetTime: '~3:30', targetLabel: '총 추출 목표', targetNote: '* 시간은 참고 사항 · 맛이 가장 중요한 기준'
+            },
+            {
+              id: 'st-5', time: '02:45', color: 'purple', badge: 'Open', title: '스위치 열기',
+              hasWater: false, water: '', approx: false, twoTone: false, twoToneFrom: '', done: false,
+              desc: '침지 종료 · 드립으로 마무리',
+              hasCallout: false, callout: '',
+              hasTarget: false, targetTime: '~3:30', targetLabel: '총 추출 목표', targetNote: '* 시간은 참고 사항 · 맛이 가장 중요한 기준'
+            },
+            {
+              id: 'st-6', time: '~03:30', color: 'brown', badge: '', title: '드로다운 완료',
+              hasWater: false, water: '', approx: false, twoTone: false, twoToneFrom: '', done: false,
+              desc: '',
+              hasCallout: false, callout: '',
+              hasTarget: true, targetTime: '~3:30', targetLabel: '총 추출 목표', targetNote: '* 시간은 참고 사항 · 맛이 가장 중요한 기준'
+            }
+          ],
+          tasting: {
+            scores: { acidity: 4, sweetness: 4, body: 3, cleancup: 5, balance: 4 },
+            tags: ['플로럴', '베리', '포도'],
+            memo: '온도를 낮춰 침지하니 끝맛 떫음이 줄고 단맛과 향미가 깔끔하게 남았다.'
+          }
+        };
+      }
+
+      function ensurePresets() {
+        if (!state.presets || typeof state.presets !== 'object') {
+          state.presets = clone(DEFAULT_PRESETS);
         }
-        return state.logs[0] || null;
+        var cats = ['roast', 'dripper', 'grinder'];
+        for (var i = 0; i < cats.length; i++) {
+          var cat = cats[i];
+          var legacyPlural = cat + 's';
+          var raw = Array.isArray(state.presets[cat]) ? state.presets[cat] :
+            (Array.isArray(state.presets[legacyPlural]) ? state.presets[legacyPlural] : []);
+          var cleaned = [];
+          for (var j = 0; j < raw.length; j++) {
+            var s = String(raw[j] === null || raw[j] === undefined ? '' : raw[j]).trim();
+            if (s && cleaned.indexOf(s) === -1) cleaned.push(s);
+          }
+          if (cleaned.length === 0) cleaned = DEFAULT_PRESETS[cat].slice();
+          state.presets[cat] = cleaned;
+        }
+        return state.presets;
       }
 
-      function migrateAndSanitizeLog(raw, index) {
+      function mergePresets(inPresets) {
+        ensurePresets();
+        if (!inPresets || typeof inPresets !== 'object') return;
+        var map = [
+          { cat: 'roast', alt: 'roasts' },
+          { cat: 'dripper', alt: 'drippers' },
+          { cat: 'grinder', alt: 'grinders' }
+        ];
+        for (var i = 0; i < map.length; i++) {
+          var cat = map[i].cat;
+          var arr = Array.isArray(inPresets[cat]) ? inPresets[cat] :
+            (Array.isArray(inPresets[map[i].alt]) ? inPresets[map[i].alt] : []);
+          for (var j = 0; j < arr.length; j++) {
+            var s = String(arr[j] === null || arr[j] === undefined ? '' : arr[j]).trim();
+            if (s && state.presets[cat].indexOf(s) === -1) {
+              state.presets[cat].push(s);
+            }
+          }
+        }
+      }
+
+      function migrateLog(raw, idx) {
         var base = createSampleLog();
         if (!raw || typeof raw !== 'object') return base;
-        var sp = raw.specs && typeof raw.specs === 'object' ? raw.specs : {};
+        var sp = (raw.specs && typeof raw.specs === 'object') ? raw.specs : raw;
+
         var grinder = typeof sp.grinder === 'string' ? sp.grinder.trim() : '';
-        var rawGrind = sp.grindValue !== undefined ? sp.grindValue : (sp.grind !== undefined ? sp.grind : sp.grindSize);
-        var grindNum = 18;
+        var rawGrind = sp.grindValue !== undefined ? sp.grindValue : (sp.grindSize !== undefined ? sp.grindSize : sp.grind);
+        var grindValue = '18';
 
         if (typeof rawGrind === 'number' && !isNaN(rawGrind)) {
-          grindNum = rawGrind;
+          grindValue = String(rawGrind);
         } else if (typeof rawGrind === 'string' && rawGrind.trim() !== '') {
           var t = rawGrind.trim();
-          var pureNum = Number(t);
-          if (!isNaN(pureNum)) {
-            grindNum = pureNum;
+          if (/^\d+(\.\d+)?$/.test(t)) {
+            grindValue = t;
           } else {
             if (!grinder) grinder = t;
-            if (state.presets.grinders.indexOf(t) === -1) state.presets.grinders.push(t);
-            grindNum = 18;
+            ensurePresets();
+            if (state.presets.grinder.indexOf(t) === -1) state.presets.grinder.push(t);
+            grindValue = '18';
           }
         }
         if (!grinder) grinder = '타임모어 C3S';
+        var grindUnit = (typeof sp.grindUnit === 'string' && GRIND_UNITS.indexOf(sp.grindUnit) !== -1) ? sp.grindUnit : '클릭';
 
-        var grindUnit = typeof sp.grindUnit === 'string' && GRIND_UNITS.indexOf(sp.grindUnit) !== -1 ? sp.grindUnit : '클릭';
-        var dose = Number(sp.dose);
-        var water = Number(sp.water);
-        var temp = Number(sp.temp);
-        if (isNaN(temp) && typeof sp.temp === 'string') {
-          var m = sp.temp.match(/\d+(\.\d+)?/);
-          temp = m ? Number(m[0]) : 90;
+        var srcTl = Array.isArray(raw.timeline) ? raw.timeline : (Array.isArray(raw.steps) ? raw.steps : base.timeline);
+        var tl = srcTl.map(function (st, si) {
+          var s = (st && typeof st === 'object') ? st : {};
+          var wVal = (s.water !== undefined && s.water !== null && String(s.water).trim() !== '') ? String(s.water) : '';
+          var cVal = typeof s.callout === 'string' ? s.callout : '';
+          var color = s.color === 'violet' ? 'purple' : (typeof s.color === 'string' ? s.color : 'amber');
+          return {
+            id: s.id ? String(s.id) : ('st-' + idx + '-' + si),
+            time: typeof s.time === 'string' ? s.time : '',
+            color: color,
+            badge: (s.badge === 'Closed' || s.badge === 'Open') ? s.badge : '',
+            title: typeof s.title === 'string' ? s.title : '추출 단계',
+            hasWater: typeof s.hasWater === 'boolean' ? s.hasWater : (wVal !== ''),
+            water: wVal,
+            approx: !!s.approx,
+            twoTone: !!s.twoTone,
+            twoToneFrom: s.twoToneFrom !== undefined ? String(s.twoToneFrom) : '',
+            done: !!s.done,
+            desc: typeof s.desc === 'string' ? s.desc : '',
+            hasCallout: typeof s.hasCallout === 'boolean' ? s.hasCallout : (cVal !== ''),
+            callout: cVal,
+            hasTarget: typeof s.hasTarget === 'boolean' ? s.hasTarget : !!(s.isDrawdown || s.targetCard),
+            targetTime: typeof s.targetTime === 'string' ? s.targetTime : '~3:30',
+            targetLabel: typeof s.targetLabel === 'string' ? s.targetLabel : '총 추출 목표',
+            targetNote: typeof s.targetNote === 'string' ? s.targetNote : '* 시간은 참고 사항 · 맛이 가장 중요한 기준'
+          };
+        });
+
+        var ts = (raw.tasting && typeof raw.tasting === 'object') ? raw.tasting : {};
+        var scIn = (ts.scores && typeof ts.scores === 'object') ? ts.scores : {};
+        var scores = {};
+        for (var i = 0; i < SCORE_DIMS.length; i++) {
+          var k = SCORE_DIMS[i].key;
+          var v = Number(scIn[k]);
+          if (k === 'balance' && !(v >= 1 && v <= 5) && scIn.aftertaste) v = Number(scIn.aftertaste);
+          scores[k] = (v >= 1 && v <= 5) ? Math.round(v) : 0;
         }
 
-        var tl = Array.isArray(raw.timeline) ? raw.timeline.map(function (st, si) {
-          return {
-            id: st && st.id ? String(st.id) : ('st-' + index + '-' + si),
-            time: st && typeof st.time === 'string' ? st.time : '',
-            color: st && typeof st.color === 'string' ? st.color : 'amber',
-            badge: st && (st.badge === 'Closed' || st.badge === 'Open') ? st.badge : '',
-            title: st && typeof st.title === 'string' ? st.title : '추출 단계',
-            water: st && st.water !== null && st.water !== undefined && st.water !== '' && !isNaN(Number(st.water)) ? Number(st.water) : null,
-            approx: !!(st && st.approx),
-            twoTone: !!(st && st.twoTone),
-            done: !!(st && st.done),
-            desc: st && typeof st.desc === 'string' ? st.desc : '',
-            callout: st && typeof st.callout === 'string' ? st.callout : '',
-            isDrawdown: !!(st && st.isDrawdown),
-            goalTime: st && typeof st.goalTime === 'string' ? st.goalTime : '~3:30',
-            goalLabel: st && typeof st.goalLabel === 'string' ? st.goalLabel : '총 추출 목표',
-            goalNote: st && typeof st.goalNote === 'string' ? st.goalNote : '* 시간은 참고 사항 · 맛이 가장 중요한 기준'
-          };
-        }) : base.timeline;
-
-        var ts = raw.tasting && typeof raw.tasting === 'object' ? raw.tasting : {};
         return {
-          id: raw.id ? String(raw.id) : ('log-' + Date.now() + '-' + index),
+          id: raw.id ? String(raw.id) : ('log-' + Date.now() + '-' + idx),
           date: typeof raw.date === 'string' ? raw.date : base.date,
           title: typeof raw.title === 'string' ? raw.title : base.title,
           updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
           specs: {
-            bean: typeof sp.bean === 'string' ? sp.bean : '모모스커피 보랏빛 향기',
-            roast: typeof sp.roast === 'string' ? sp.roast : '미디엄 라이트',
-            dripper: typeof sp.dripper === 'string' ? sp.dripper : '하리오 스위치',
+            bean: typeof sp.bean === 'string' ? sp.bean : base.specs.bean,
+            roast: typeof sp.roast === 'string' ? sp.roast : base.specs.roast,
+            dripper: typeof sp.dripper === 'string' ? sp.dripper : base.specs.dripper,
             grinder: grinder,
-            grindValue: grindNum,
+            grindValue: grindValue,
             grindUnit: grindUnit,
-            dose: (!isNaN(dose) && dose > 0) ? dose : 20,
-            water: (!isNaN(water) && water > 0) ? water : 300,
-            temp: (!isNaN(temp) && temp > 0) ? temp : 90
+            dose: (sp.dose !== undefined && sp.dose !== null && String(sp.dose).trim() !== '') ? String(sp.dose) : '20',
+            water: (sp.water !== undefined && sp.water !== null && String(sp.water).trim() !== '') ? String(sp.water) : '300',
+            temp: (sp.temp !== undefined && sp.temp !== null && String(sp.temp).trim() !== '') ? String(sp.temp) : '90'
           },
           timeline: tl,
           tasting: {
-            sweetness: clampRating(ts.sweetness, 4),
-            acidity: clampRating(ts.acidity, 4),
-            bitterness: clampRating(ts.bitterness, 2),
-            body: clampRating(ts.body, 3),
-            balance: clampRating(ts.balance, 4),
-            tags: Array.isArray(ts.tags) ? ts.tags.filter(function (x) { return typeof x === 'string'; }) : [],
+            scores: scores,
+            tags: Array.isArray(ts.tags) ? ts.tags.map(String) : [],
             memo: typeof ts.memo === 'string' ? ts.memo : ''
-          },
-          aiFeedback: typeof raw.aiFeedback === 'string' ? raw.aiFeedback : '',
-          chat: Array.isArray(raw.chat) ? raw.chat : []
+          }
         };
-      }
-
-      function clampRating(v, fallback) {
-        var n = Number(v);
-        if (isNaN(n)) return fallback;
-        return Math.max(1, Math.min(5, Math.round(n)));
       }
 
       function initData(forceSample) {
         state.presets = clone(DEFAULT_PRESETS);
         if (!forceSample) {
-          var rawPresets = safeGetItem(PRESETS_KEY);
-          if (rawPresets) {
+          var keys = [STORAGE_KEY].concat(LEGACY_KEYS);
+          for (var i = 0; i < keys.length; i++) {
+            var raw = safeGet(keys[i]);
+            if (!raw) continue;
             try {
-              var pp = JSON.parse(rawPresets);
-              if (pp && typeof pp === 'object') {
-                ['roasts', 'drippers', 'grinders'].forEach(function (k) {
-                  if (Array.isArray(pp[k]) && pp[k].length > 0) {
-                    state.presets[k] = pp[k].map(String).filter(Boolean);
-                  }
-                });
-              }
-            } catch (e) {}
-          }
-
-          var rawLogs = safeGetItem(STORAGE_KEY);
-          if (rawLogs) {
-            try {
-              var pl = JSON.parse(rawLogs);
-              var arr = Array.isArray(pl) ? pl : (pl && Array.isArray(pl.logs) ? pl.logs : null);
+              var parsed = JSON.parse(raw);
+              if (parsed && parsed.presets) mergePresets(parsed.presets);
+              var arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.logs) ? parsed.logs : null);
               if (arr && arr.length > 0) {
-                state.logs = arr.map(migrateAndSanitizeLog);
+                state.logs = arr.map(migrateLog);
                 state.currentId = state.logs[0].id;
-                saveAll();
+                ensurePresets();
+                persistNow();
                 return;
               }
             } catch (e) {}
@@ -1649,983 +1974,802 @@
         }
         state.logs = [createSampleLog()];
         state.currentId = state.logs[0].id;
-        saveAll();
+        ensurePresets();
+        persistNow();
       }
 
-      function saveAll() {
-        var log = getCurrentLog();
-        if (log) log.updatedAt = new Date().toISOString();
-        safeSetItem(STORAGE_KEY, JSON.stringify(state.logs));
-        safeSetItem(PRESETS_KEY, JSON.stringify(state.presets));
+      function getLog() {
+        for (var i = 0; i < state.logs.length; i++) {
+          if (state.logs[i].id === state.currentId) return state.logs[i];
+        }
+        if (state.logs.length === 0) state.logs.push(createSampleLog());
+        state.currentId = state.logs[0].id;
+        return state.logs[0];
+      }
+
+      function persistNow() {
+        var cur = getLog();
+        if (cur) cur.updatedAt = new Date().toISOString();
+        ensurePresets();
+        safeSet(STORAGE_KEY, JSON.stringify({
+          app: 'brew-log',
+          version: 2,
+          logs: state.logs,
+          presets: state.presets
+        }));
+        var pill = $('save-pill');
+        if (pill) {
+          pill.textContent = '저장됨';
+          pill.classList.remove('saving');
+        }
+      }
+
+      function scheduleSave() {
+        var pill = $('save-pill');
+        if (pill) {
+          pill.textContent = '저장 중...';
+          pill.classList.add('saving');
+        }
+        if (state.saveTimer) clearTimeout(state.saveTimer);
+        state.saveTimer = setTimeout(persistNow, 260);
       }
 
       // =====================================================================
-      // 4. FORMAT & CLIPBOARD (3-Tier Fallback)
+      // 4. OVERLAY CONTROLLER & TOAST
       // =====================================================================
-      function calcRatio(specs) {
-        var d = Number(specs.dose);
-        var w = Number(specs.water);
+      function closeAllOverlays() {
+        state.activeOverlayId = null;
+        var ids = ['overlay-backdrop', 'overlay-drawer', 'overlay-wheel', 'overlay-sheet', 'overlay-modal'];
+        for (var i = 0; i < ids.length; i++) {
+          var el = $(ids[i]);
+          if (el) el.classList.remove('is-open');
+        }
+        document.body.classList.remove('modal-open');
+      }
+
+      function openOverlay(overlayId) {
+        closeAllOverlays();
+        var bd = $('overlay-backdrop');
+        var el = $(overlayId);
+        if (!el) return;
+        state.activeOverlayId = overlayId;
+        if (bd) bd.classList.add('is-open');
+        el.classList.add('is-open');
+        document.body.classList.add('modal-open');
+      }
+
+      function showToast(msg, undoFn) {
+        var t = $('toast');
+        var txt = $('toast-text');
+        var btn = $('toast-undo');
+        if (!t || !txt || !btn) return;
+        txt.textContent = msg;
+        state.pendingUndo = typeof undoFn === 'function' ? undoFn : null;
+        btn.hidden = !state.pendingUndo;
+        t.classList.add('is-open');
+        if (state.toastTimer) clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(function () {
+          t.classList.remove('is-open');
+          state.pendingUndo = null;
+        }, undoFn ? 4000 : 2500);
+      }
+
+      // =====================================================================
+      // 5. DERIVED METRICS & RENDERING
+      // =====================================================================
+      function computeRatio(doseStr, waterStr) {
+        var d = parseFloat(doseStr);
+        var w = parseFloat(waterStr);
         if (!d || !w || d <= 0 || w <= 0) return '-';
-        return '1:' + (w / d).toFixed(1).replace(/\.0$/, '');
+        var r = w / d;
+        var rounded = Math.round(r * 10) / 10;
+        return '1:' + (rounded % 1 === 0 ? String(Math.round(rounded)) : rounded.toFixed(1));
       }
 
-      function formatGrind(specs) {
-        if (!specs) return '-';
-        var u = specs.grindUnit || '클릭';
-        return u === '없음' ? String(specs.grindValue) : (specs.grindValue + ' ' + u);
+      function formatGrind(sp) {
+        var val = sp.grindValue ? String(sp.grindValue) : '18';
+        return sp.grindUnit && sp.grindUnit !== '없음' ? (val + ' ' + sp.grindUnit) : val;
       }
 
-      function buildGeminiPrompt(log) {
-        var lines = (log.timeline || []).map(function (s) {
-          if (s.isDrawdown) {
-            return '  - ' + (s.time || '-') + ' | 드로다운 완료 (' + (s.goalTime || '') + ' ' + (s.goalLabel || '') + ')';
+      function updateDerivedMetrics() {
+        var log = getLog();
+        var ratio = computeRatio(log.specs.dose, log.specs.water);
+        var rp = $('ratio-pill');
+        var vr = $('val-ratio');
+        if (rp) rp.textContent = ratio;
+        if (vr) vr.textContent = ratio;
+
+        var totalW = parseFloat(log.specs.water) || 300;
+        var triggers = document.querySelectorAll('[data-water-idx]');
+        for (var i = 0; i < triggers.length; i++) {
+          var idx = Number(triggers[i].getAttribute('data-water-idx'));
+          var st = log.timeline[idx];
+          if (!st || !st.hasWater) continue;
+          var curW = parseFloat(st.water) || 0;
+          var pct = clamp((curW / totalW) * 100, 0, 100);
+          var fromW = st.twoTone ? (parseFloat(st.twoToneFrom) || 0) : curW;
+          var amberPct = st.twoTone ? clamp((Math.min(fromW, curW) / totalW) * 100, 0, pct) : pct;
+          var bluePct = st.twoTone ? Math.max(0, pct - amberPct) : 0;
+
+          var aBar = triggers[i].querySelector('.prog-amber');
+          var bBar = triggers[i].querySelector('.prog-blue');
+          var lbl = triggers[i].querySelector('.tl-water-label');
+          if (aBar) aBar.style.width = amberPct + '%';
+          if (bBar) bBar.style.width = bluePct + '%';
+          if (lbl) {
+            var prefix = st.approx ? '~' : '';
+            lbl.textContent = st.done ? ('누적 ' + prefix + curW + 'g 완료 ✓') : ('누적 ' + prefix + curW + 'g / ' + totalW + 'g');
+            lbl.classList.toggle('done', !!st.done);
           }
-          var badge = s.badge ? '[' + s.badge + '] ' : '';
-          var wStr = s.water !== null ? ('누적 ' + (s.approx ? '~' : '') + s.water + 'g' + (s.done ? ' 완료' : '')) : '';
-          var cStr = s.callout ? ('(' + s.callout.replace(/\n+/g, ' / ') + ')') : '';
-          return '  - ' + [s.time || '-', (badge + (s.title || '')).trim(), wStr, s.desc || '', cStr].filter(Boolean).join(' | ');
-        }).join('\n');
-
-        var t = log.tasting;
-        return '[커피 브루잉 일지] ' + log.title + ' (' + log.date + ')\n' +
-          '- 원두: ' + log.specs.bean + ' / 로스팅·가공: ' + log.specs.roast + '\n' +
-          '- 드리퍼: ' + log.specs.dripper + ' / 그라인더: ' + log.specs.grinder + ' / 분쇄도: ' + formatGrind(log.specs) + '\n' +
-          '- 비율: 원두 ' + log.specs.dose + 'g : 물 ' + log.specs.water + 'g (' + calcRatio(log.specs) + ') / 물 온도: ' + log.specs.temp + '°C\n' +
-          '- 타임라인:\n' + lines + '\n' +
-          '- 테이스팅: 단맛 ' + t.sweetness + '/5 · 산미 ' + t.acidity + '/5 · 쓴맛/잡미 ' + t.bitterness + '/5 · 바디감 ' + t.body + '/5 · 밸런스 ' + t.balance + '/5\n' +
-          '- 태그: ' + (t.tags.length ? t.tags.join(', ') : '없음') + '\n' +
-          '- 메모: ' + (t.memo || '없음') + '\n\n' +
-          '위 레시피와 테이스팅 기록을 바탕으로 ① 현재 추출 진단 ② 다음 추출 추천 조정안 ③ 한 줄 핵심 팁을 알려줘.';
-      }
-
-      function copyTextSafe(text, successMsg) {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(successMsg || '복사되었습니다.');
-          }).catch(function () {
-            execCopyFallback(text, successMsg);
-          });
-        } else {
-          execCopyFallback(text, successMsg);
-        }
-      }
-
-      function execCopyFallback(text, successMsg) {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        var ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-        document.body.removeChild(ta);
-        if (ok) {
-          showToast(successMsg || '복사되었습니다.');
-        } else {
-          openTextModal('수동 복사', '아래 내용을 전체 선택해 복사해 주세요.', text);
-        }
-      }
-
-      // =====================================================================
-      // 5. RENDERING
-      // =====================================================================
-      function renderAll() {
-        renderHeader();
-        renderSpecs();
-        renderTimeline();
-        renderTasting();
-        renderAI();
-        if (safeGetItem(TIP_KEY) === '1') {
-          document.getElementById('tip-banner').hidden = true;
-        }
-      }
-
-      function renderHeader() {
-        var log = getCurrentLog();
-        if (!log) return;
-        var hc = document.getElementById('header-center');
-        var edDate = state.editing && state.editing.zone === 'header' && state.editing.field === 'date';
-        var edTitle = state.editing && state.editing.zone === 'header' && state.editing.field === 'title';
-
-        hc.innerHTML =
-          '<div class="header-meta-row">' +
-            (edDate
-              ? '<input id="inline-input" class="header-inline-input" style="max-width:130px;padding:1px 6px;font-size:12px" type="text" value="' + esc(log.date) + '" />'
-              : '<span class="header-date" data-edit="header:date">' + esc(log.date) + '</span>') +
-            '<span class="save-pill">저장됨</span>' +
-          '</div>' +
-          (edTitle
-            ? '<input id="inline-input" class="header-inline-input" type="text" value="' + esc(log.title) + '" />'
-            : '<div class="header-title" data-edit="header:title">' + esc(log.title) + '</div>');
-
-        if (edDate || edTitle) {
-          bindInlineInput(function (val) {
-            if (edDate) log.date = val || log.date;
-            if (edTitle) log.title = val || log.title;
-            saveAll();
-            state.editing = null;
-            renderHeader();
-          });
-        }
-      }
-
-      function renderSpecs() {
-        var log = getCurrentLog();
-        if (!log) return;
-        var sp = log.specs;
-        var ratio = calcRatio(sp);
-        document.getElementById('ratio-pill').textContent = ratio;
-        var body = document.getElementById('specs-body');
-        body.hidden = state.specsCollapsed;
-        document.getElementById('specs-chevron').style.transform = state.specsCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
-        if (state.specsCollapsed) return;
-
-        var wheelIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted)"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>';
-
-        var edBean = isEditing('spec', 'bean');
-        var edDose = isEditing('spec', 'dose');
-        var edWater = isEditing('spec', 'water');
-        var edTemp = isEditing('spec', 'temp');
-        var edGrind = isEditing('spec', 'grind');
-
-        var html = '<div class="spec-grid">';
-        // Full-width Bean
-        html += '<div class="spec-box full" data-edit="spec:bean">' +
-          '<div class="spec-label-row"><span>원두</span></div>' +
-          (edBean
-            ? '<input id="inline-input" class="spec-input" type="text" value="' + esc(sp.bean) + '" />'
-            : '<div class="spec-value">' + esc(sp.bean) + '</div>') +
-        '</div>';
-
-        // Row 1: Roast | Dripper
-        html += '<button type="button" class="spec-box" data-wheel="roasts">' +
-          '<div class="spec-label-row"><span>로스팅/가공</span>' + wheelIcon + '</div>' +
-          '<div class="spec-value">' + esc(sp.roast) + '</div>' +
-        '</button>';
-
-        html += '<button type="button" class="spec-box" data-wheel="drippers">' +
-          '<div class="spec-label-row"><span>드리퍼</span>' + wheelIcon + '</div>' +
-          '<div class="spec-value">' + esc(sp.dripper) + '</div>' +
-        '</button>';
-
-        // Row 2: Grinder | Grind (numeric)
-        html += '<button type="button" class="spec-box" data-wheel="grinders">' +
-          '<div class="spec-label-row"><span>그라인더</span>' + wheelIcon + '</div>' +
-          '<div class="spec-value">' + esc(sp.grinder) + '</div>' +
-        '</button>';
-
-        if (edGrind) {
-          html += '<div class="grind-editor">' +
-            '<div class="grind-editor-top">' +
-              '<span style="font-size:11.5px;font-weight:700;color:var(--amber)">분쇄도 미세 조절</span>' +
-              '<button type="button" class="btn sm primary" id="grind-done-btn">완료</button>' +
-            '</div>' +
-            '<div class="grind-controls">' +
-              '<button type="button" class="nudge-btn" data-nudge="-1">-1</button>' +
-              '<button type="button" class="nudge-btn" data-nudge="-0.5">-0.5</button>' +
-              '<input id="grind-num-input" class="grind-num-input" type="number" inputmode="decimal" step="0.5" value="' + esc(sp.grindValue) + '" />' +
-              '<button type="button" class="nudge-btn" data-nudge="0.5">+0.5</button>' +
-              '<button type="button" class="nudge-btn" data-nudge="1">+1</button>' +
-            '</div>' +
-            '<div class="unit-chips">' +
-              GRIND_UNITS.map(function (u) {
-                return '<button type="button" class="chip-btn' + (sp.grindUnit === u ? ' active' : '') + '" data-unit="' + esc(u) + '">' + esc(u) + '</button>';
-              }).join('') +
-            '</div>' +
-          '</div>';
-        } else {
-          html += '<div class="spec-box" data-edit="spec:grind">' +
-            '<div class="spec-label-row"><span>분쇄도</span></div>' +
-            '<div class="spec-value">' + esc(sp.grindValue) + (sp.grindUnit !== '없음' ? '<span class="spec-unit">' + esc(sp.grindUnit) + '</span>' : '') + '</div>' +
-          '</div>';
-        }
-
-        // Row 3: Dose | Water
-        html += '<div class="spec-box" data-edit="spec:dose">' +
-          '<div class="spec-label-row"><span>원두량</span></div>' +
-          (edDose
-            ? '<input id="inline-input" class="spec-input" type="number" inputmode="decimal" step="0.1" value="' + esc(sp.dose) + '" />'
-            : '<div class="spec-value">' + esc(sp.dose) + '<span class="spec-unit">g</span></div>') +
-        '</div>';
-
-        html += '<div class="spec-box" data-edit="spec:water">' +
-          '<div class="spec-label-row"><span>총 물량</span></div>' +
-          (edWater
-            ? '<input id="inline-input" class="spec-input" type="number" inputmode="numeric" value="' + esc(sp.water) + '" />'
-            : '<div class="spec-value">' + esc(sp.water) + '<span class="spec-unit">g</span></div>') +
-        '</div>';
-
-        // Row 4: Temp | Auto Ratio
-        html += '<div class="spec-box" data-edit="spec:temp">' +
-          '<div class="spec-label-row"><span>물 온도</span></div>' +
-          (edTemp
-            ? '<input id="inline-input" class="spec-input" type="number" inputmode="decimal" value="' + esc(sp.temp) + '" />'
-            : '<div class="spec-value">' + esc(sp.temp) + '<span class="spec-unit">°C</span></div>') +
-        '</div>';
-
-        html += '<div class="spec-box ratio-box">' +
-          '<div class="spec-label-row"><span style="color:var(--amber)">추출 비율 (자동)</span></div>' +
-          '<div class="spec-value">' + esc(ratio) + '</div>' +
-        '</div>';
-
-        html += '</div>';
-        body.innerHTML = html;
-
-        if (edBean || edDose || edWater || edTemp) {
-          bindInlineInput(function (val) {
-            if (edBean) sp.bean = val || sp.bean;
-            if (edDose && !isNaN(Number(val)) && Number(val) > 0) sp.dose = Number(val);
-            if (edWater && !isNaN(Number(val)) && Number(val) > 0) sp.water = Number(val);
-            if (edTemp && !isNaN(Number(val)) && Number(val) > 0) sp.temp = Number(val);
-            saveAll();
-            state.editing = null;
-            renderSpecs();
-            renderTimeline();
-          });
-        }
-
-        if (edGrind) {
-          var gInput = document.getElementById('grind-num-input');
-          var gDone = document.getElementById('grind-done-btn');
-          if (gInput) {
-            gInput.onchange = function () {
-              var n = parseFloat(gInput.value);
-              if (!isNaN(n) && n >= 0) { sp.grindValue = n; saveAll(); }
-            };
-          }
-          if (gDone) {
-            gDone.onclick = function (e) {
-              e.stopPropagation();
-              var n = parseFloat(gInput ? gInput.value : sp.grindValue);
-              if (!isNaN(n) && n >= 0) sp.grindValue = n;
-              saveAll();
-              state.editing = null;
-              renderSpecs();
-            };
-          }
-          body.querySelectorAll('[data-nudge]').forEach(function (btn) {
-            btn.onclick = function (e) {
-              e.stopPropagation();
-              var d = parseFloat(btn.getAttribute('data-nudge'));
-              var cur = parseFloat(gInput ? gInput.value : sp.grindValue);
-              var next = Math.max(0, Math.round(((isNaN(cur) ? 18 : cur) + d) * 10) / 10);
-              sp.grindValue = next;
-              if (gInput) gInput.value = next;
-              saveAll();
-            };
-          });
-          body.querySelectorAll('[data-unit]').forEach(function (btn) {
-            btn.onclick = function (e) {
-              e.stopPropagation();
-              sp.grindUnit = btn.getAttribute('data-unit');
-              saveAll();
-              renderSpecs();
-            };
-          });
         }
       }
 
       function renderTimeline() {
-        var log = getCurrentLog();
-        if (!log) return;
-        var totalWater = Number(log.specs.water) || 300;
-        var listEl = document.getElementById('timeline-list');
+        var listEl = $('timeline-list');
+        if (!listEl) return;
+        var log = getLog();
+        var totalW = parseFloat(log.specs.water) || 300;
+        var html = '';
 
-        listEl.innerHTML = log.timeline.map(function (st, i) {
-          var hasWater = st.water !== null && st.water !== undefined && st.water !== '';
-          var pct = hasWater ? Math.max(4, Math.min(100, (Number(st.water) / totalWater) * 100)) : 0;
-          var amberPct = (st.twoTone && pct > 35) ? Math.round(pct * 0.66) : pct;
-          var bluePct = (st.twoTone && pct > 35) ? Math.max(0, pct - amberPct) : 0;
+        for (var i = 0; i < log.timeline.length; i++) {
+          var st = log.timeline[i];
+          var curW = parseFloat(st.water) || 0;
+          var pct = clamp((curW / totalW) * 100, 0, 100);
+          var fromW = st.twoTone ? (parseFloat(st.twoToneFrom) || 0) : curW;
+          var amberPct = st.twoTone ? clamp((Math.min(fromW, curW) / totalW) * 100, 0, pct) : pct;
+          var bluePct = st.twoTone ? Math.max(0, pct - amberPct) : 0;
+          var prefix = st.approx ? '~' : '';
+          var waterTxt = st.done ? ('누적 ' + prefix + curW + 'g 완료 ✓') : ('누적 ' + prefix + curW + 'g / ' + totalW + 'g');
 
-          var html = '<div class="tl-row" data-step-idx="' + i + '">' +
-            // Time column
-            '<div class="tl-time" data-step-edit="time:' + i + '">' +
-              (isEditing('tl', 'time', i)
-                ? '<input id="inline-input" class="spec-input" style="padding:2px 4px;font-size:13px;text-align:right" type="text" value="' + esc(st.time) + '" />'
-                : esc(st.time || '-')) +
-            '</div>' +
-            // Axis column
+          html += '<div class="tl-row">' +
+            '<div><input class="tl-time-input" type="text" value="' + esc(st.time) + '" data-tl-idx="' + i + '" data-tl-field="time" aria-label="단계 시간" placeholder="00:00" /></div>' +
             '<div class="tl-axis">' +
-              '<div class="tl-dot" data-dot-idx="' + i + '" style="background:' + dotHex(st.color) + '"></div>' +
+              '<button type="button" class="tl-dot" style="background:' + dotHex(st.color) + '" data-action="open-dot" data-idx="' + i + '" aria-label="도트 색상 변경"></button>' +
               '<div class="tl-line"></div>' +
             '</div>' +
-            // Body column
             '<div class="tl-body">' +
-              '<div class="tl-top-line">' +
+              '<div class="tl-top-row">' +
                 '<div class="tl-title-group">' +
-                  (st.badge
-                    ? '<span class="badge ' + (st.badge === 'Closed' ? 'closed' : 'open') + '" data-badge-idx="' + i + '">' + esc(st.badge) + '</span>'
-                    : '') +
-                  (isEditing('tl', 'title', i)
-                    ? '<input id="inline-input" class="spec-input" style="max-width:200px" type="text" value="' + esc(st.title) + '" />'
-                    : '<span class="tl-title" data-step-edit="title:' + i + '">' + esc(st.title) + '</span>') +
+                  (st.badge ? '<button type="button" class="badge ' + (st.badge === 'Closed' ? 'closed' : 'open') + '" data-action="toggle-badge" data-idx="' + i + '">' + esc(st.badge) + '</button>' : '') +
+                  '<input class="tl-title-input" type="text" value="' + esc(st.title) + '" data-tl-idx="' + i + '" data-tl-field="title" aria-label="단계명" placeholder="단계 이름" />' +
                 '</div>' +
-                '<button type="button" class="tl-more-btn" data-more-idx="' + i + '" aria-label="단계 메뉴">' +
+                '<button type="button" class="tl-more-btn" data-action="open-step-options" data-idx="' + i + '" aria-label="단계 옵션">' +
                   '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>' +
                 '</button>' +
               '</div>';
 
-          if (st.isDrawdown) {
-            if (isEditing('tl', 'drawdown', i)) {
-              html += '<div class="inline-edit-box">' +
-                '<input id="dd-time" class="spec-input" type="text" placeholder="목표 시간 (예: ~3:30)" value="' + esc(st.goalTime) + '" />' +
-                '<input id="dd-label" class="spec-input" type="text" placeholder="라벨" value="' + esc(st.goalLabel) + '" />' +
-                '<input id="dd-note" class="spec-input" type="text" placeholder="참고 문구" value="' + esc(st.goalNote) + '" />' +
-                '<div class="inline-edit-actions">' +
-                  '<button type="button" class="btn sm" id="dd-cancel">취소</button>' +
-                  '<button type="button" class="btn sm primary" id="dd-save">저장</button>' +
-                '</div>' +
-              '</div>';
-            } else {
-              html += '<div class="drawdown-card" data-step-edit="drawdown:' + i + '">' +
-                '<div class="drawdown-top">' +
-                  '<span class="drawdown-time">' + esc(st.goalTime || '~3:30') + '</span>' +
-                  '<span class="drawdown-pill">' + esc(st.goalLabel || '총 추출 목표') + '</span>' +
-                '</div>' +
-                '<div class="drawdown-note">' + esc(st.goalNote || '') + '</div>' +
-              '</div>';
-            }
-          } else {
-            if (hasWater) {
-              html += '<div class="tl-water-row" data-water-idx="' + i + '">' +
-                '<div class="progress-track">' +
-                  '<div class="progress-seg-amber' + (bluePct > 0 ? '' : ' full') + '" style="width:' + amberPct + '%"></div>' +
-                  (bluePct > 0 ? '<div class="progress-seg-blue" style="width:' + bluePct + '%"></div>' : '') +
-                '</div>' +
-                '<span class="tl-water-text' + (st.done ? ' done' : '') + '">' +
-                  '누적 ' + (st.approx ? '~' : '') + esc(st.water) + 'g' + (st.done ? ' 완료 ✓' : (' / ' + totalWater + 'g')) +
-                '</span>' +
-              '</div>';
-            }
+          if (st.hasWater) {
+            html += '<button type="button" class="tl-water-trigger" data-action="open-water" data-idx="' + i + '" data-water-idx="' + i + '">' +
+              '<div class="progress-track"><div class="prog-amber" style="width:' + amberPct + '%"></div><div class="prog-blue" style="width:' + bluePct + '%"></div></div>' +
+              '<span class="tl-water-label' + (st.done ? ' done' : '') + '">' + esc(waterTxt) + '</span>' +
+            '</button>';
+          }
 
-            if (st.desc || isEditing('tl', 'desc', i)) {
-              html += isEditing('tl', 'desc', i)
-                ? '<div class="inline-edit-box"><input id="inline-input" class="spec-input" type="text" value="' + esc(st.desc) + '" /></div>'
-                : '<div class="tl-desc" data-step-edit="desc:' + i + '">' + esc(st.desc) + '</div>';
-            }
+          if (st.desc || (!st.hasCallout && !st.hasTarget)) {
+            html += '<div class="tl-desc-wrap"><textarea class="seamless-textarea" rows="1" data-tl-idx="' + i + '" data-tl-field="desc" placeholder="추출 메모 입력...">' + esc(st.desc) + '</textarea></div>';
+          }
 
-            if (st.callout || isEditing('tl', 'callout', i)) {
-              html += isEditing('tl', 'callout', i)
-                ? '<div class="inline-edit-box"><textarea id="inline-input" class="spec-input" rows="3">' + esc(st.callout) + '</textarea><div class="inline-edit-actions"><button type="button" class="btn sm primary" id="callout-save">저장</button></div></div>'
-                : '<div class="tl-callout" data-step-edit="callout:' + i + '">' + esc(st.callout) + '</div>';
-            }
+          if (st.hasCallout) {
+            html += '<div class="tl-callout-box"><textarea class="tl-callout-input" rows="2" data-tl-idx="' + i + '" data-tl-field="callout" placeholder="온도 조절 안내 입력...">' + esc(st.callout) + '</textarea></div>';
+          }
+
+          if (st.hasTarget) {
+            html += '<div class="drawdown-card">' +
+              '<div class="drawdown-top">' +
+                '<input class="drawdown-time-input" type="text" value="' + esc(st.targetTime) + '" data-tl-idx="' + i + '" data-tl-field="targetTime" aria-label="목표 시간" />' +
+                '<input class="drawdown-label-input" type="text" value="' + esc(st.targetLabel) + '" data-tl-idx="' + i + '" data-tl-field="targetLabel" aria-label="목표 라벨" />' +
+              '</div>' +
+              '<input class="drawdown-note-input" type="text" value="' + esc(st.targetNote) + '" data-tl-idx="' + i + '" data-tl-field="targetNote" aria-label="참고 문구" />' +
+            '</div>';
           }
 
           html += '</div></div>';
-          return html;
-        }).join('');
-
-        // Bind inline editing if active
-        if (state.editing && state.editing.zone === 'tl') {
-          var idx = state.editing.idx;
-          var stObj = log.timeline[idx];
-          if (state.editing.field === 'drawdown') {
-            var dc = document.getElementById('dd-cancel');
-            var ds = document.getElementById('dd-save');
-            if (dc) dc.onclick = function () { state.editing = null; renderTimeline(); };
-            if (ds) ds.onclick = function () {
-              stObj.goalTime = document.getElementById('dd-time').value;
-              stObj.goalLabel = document.getElementById('dd-label').value;
-              stObj.goalNote = document.getElementById('dd-note').value;
-              saveAll();
-              state.editing = null;
-              renderTimeline();
-            };
-          } else if (state.editing.field === 'callout') {
-            var cs = document.getElementById('callout-save');
-            var ci = document.getElementById('inline-input');
-            if (cs && ci) {
-              cs.onclick = function () {
-                stObj.callout = ci.value;
-                saveAll();
-                state.editing = null;
-                renderTimeline();
-              };
-            }
-          } else {
-            bindInlineInput(function (val) {
-              stObj[state.editing.field] = val;
-              saveAll();
-              state.editing = null;
-              renderTimeline();
-            });
-          }
         }
+
+        listEl.innerHTML = html;
+        var tas = listEl.querySelectorAll('textarea');
+        for (var j = 0; j < tas.length; j++) autoResize(tas[j]);
       }
 
-      function renderTasting() {
-        var log = getCurrentLog();
-        if (!log) return;
-        var t = log.tasting;
-        var body = document.getElementById('tasting-body');
-
-        var ratingsHtml = '<div class="rating-list">' + TASTING_KEYS.map(function (rk) {
-          var val = t[rk.key] || 3;
-          var dots = '';
+      function renderScores() {
+        var grid = $('score-grid');
+        if (!grid) return;
+        var scores = getLog().tasting.scores;
+        var html = '';
+        for (var i = 0; i < SCORE_DIMS.length; i++) {
+          var dim = SCORE_DIMS[i];
+          var val = scores[dim.key] || 0;
+          html += '<div class="score-row"><span class="score-label">' + dim.label + '</span><div class="score-circles">';
           for (var n = 1; n <= 5; n++) {
-            dots += '<button type="button" class="r-dot' + (n <= val ? ' filled' : '') + '" data-rate="' + rk.key + ':' + n + '" aria-label="' + rk.label + ' ' + n + '점"></button>';
+            html += '<button type="button" class="score-dot-btn' + (n <= val ? ' active' : '') + '" data-action="set-score" data-key="' + dim.key + '" data-val="' + n + '">' + n + '</button>';
           }
-          return '<div class="rating-row"><span class="rating-label">' + rk.label + '</span><div class="rating-dots">' + dots + '</div><span class="r-score">' + val + '/5</span></div>';
-        }).join('') + '</div>';
-
-        var tagsHtml = '<div class="tags-wrap">' + FLAVOR_TAGS.map(function (tag) {
-          var active = t.tags.indexOf(tag) !== -1;
-          return '<button type="button" class="chip-btn' + (active ? ' active' : '') + '" data-tag="' + esc(tag) + '">' + esc(tag) + '</button>';
-        }).join('') + '</div>';
-
-        body.innerHTML = ratingsHtml + tagsHtml +
-          '<textarea id="tasting-memo" class="memo-area" placeholder="향미, 추출 느낌, 다음 번에 바꾸고 싶은 점을 자유롭게 적어보세요...">' + esc(t.memo) + '</textarea>';
-
-        var memoEl = document.getElementById('tasting-memo');
-        if (memoEl) {
-          memoEl.oninput = function () {
-            t.memo = memoEl.value;
-            saveAll();
-          };
+          html += '</div></div>';
         }
+        grid.innerHTML = html;
       }
 
-      function renderAI() {
-        var log = getCurrentLog();
-        if (!log) return;
-        var out = document.getElementById('ai-output');
-        if (log.aiFeedback) {
-          out.innerHTML = '<div class="ai-card-box">' + esc(log.aiFeedback) + '</div>';
-        } else {
-          out.innerHTML = '';
+      function renderFlavorChips() {
+        var wrap = $('flavor-chips');
+        if (!wrap) return;
+        var tags = getLog().tasting.tags || [];
+        var all = DEFAULT_TAGS.slice();
+        for (var i = 0; i < tags.length; i++) {
+          if (all.indexOf(tags[i]) === -1) all.push(tags[i]);
         }
-        var chatWrap = document.getElementById('ai-chat-wrap');
-        var chatLog = document.getElementById('chat-log');
-        if (log.chat && log.chat.length > 0) {
-          chatWrap.hidden = false;
-          chatLog.innerHTML = log.chat.map(function (m) {
-            return '<div class="chat-msg ' + (m.role === 'user' ? 'user' : 'ai') + '">' + esc(m.text) + '</div>';
-          }).join('');
-        } else {
-          chatWrap.hidden = true;
+        var html = '';
+        for (var j = 0; j < all.length; j++) {
+          var t = all[j];
+          var active = tags.indexOf(t) !== -1;
+          html += '<button type="button" class="chip-btn' + (active ? ' active' : '') + '" data-action="toggle-tag" data-tag="' + esc(t) + '">' + esc(t) + '</button>';
         }
+        wrap.innerHTML = html;
       }
 
-      function isEditing(zone, field, idx) {
-        if (!state.editing) return false;
-        return state.editing.zone === zone && state.editing.field === field && (idx === undefined || state.editing.idx === idx);
-      }
-
-      function bindInlineInput(onCommit) {
-        var el = document.getElementById('inline-input');
-        if (!el) return;
-        setTimeout(function () {
-          try { el.focus(); el.select && el.select(); } catch (e) {}
-        }, 20);
-        var committed = false;
-        function done() {
-          if (committed) return;
-          committed = true;
-          onCommit(el.value);
+      function renderAll() {
+        var log = getLog();
+        var sp = log.specs;
+        if ($('hdr-date')) $('hdr-date').value = log.date || '';
+        if ($('hdr-title')) $('hdr-title').value = log.title || '';
+        if ($('spec-bean')) $('spec-bean').value = sp.bean || '';
+        if ($('val-roast')) $('val-roast').textContent = sp.roast || '선택';
+        if ($('val-dripper')) $('val-dripper').textContent = sp.dripper || '선택';
+        if ($('val-grinder')) $('val-grinder').textContent = sp.grinder || '선택';
+        if ($('val-grind')) $('val-grind').textContent = formatGrind(sp);
+        if ($('spec-dose')) $('spec-dose').value = sp.dose || '';
+        if ($('spec-water')) $('spec-water').value = sp.water || '';
+        if ($('spec-temp')) $('spec-temp').value = sp.temp || '';
+        if ($('tasting-memo')) {
+          $('tasting-memo').value = log.tasting.memo || '';
+          autoResize($('tasting-memo'));
         }
-        el.onblur = done;
-        el.onkeydown = function (e) {
-          if (e.key === 'Enter' && el.tagName !== 'TEXTAREA') { e.preventDefault(); done(); }
-          if (e.key === 'Escape') { committed = true; state.editing = null; renderAll(); }
-        };
+        renderTimeline();
+        renderScores();
+        renderFlavorChips();
+        updateDerivedMetrics();
       }
 
       // =====================================================================
-      // 6. OVERLAYS (Drawer, Modal, Toast)
+      // 6. BULLETPROOF 2D TOUCH-SCROLL WHEEL PICKER
       // =====================================================================
-      function closeAllOverlays() {
-        document.getElementById('backdrop').hidden = true;
-        document.getElementById('logs-drawer').hidden = true;
-        document.getElementById('wheel-sheet').hidden = true;
-        document.getElementById('modal-wrap').hidden = true;
-        state.wheelCat = null;
-      }
-
-      function openDrawer() {
-        closeAllOverlays();
-        document.getElementById('backdrop').hidden = false;
-        document.getElementById('logs-drawer').hidden = false;
-        renderDrawerList();
-      }
-
-      function renderDrawerList() {
-        var el = document.getElementById('drawer-log-list');
-        el.innerHTML = state.logs.map(function (l) {
-          var active = l.id === state.currentId;
-          return '<div class="log-item' + (active ? ' active' : '') + '" data-select-log="' + esc(l.id) + '">' +
-            '<div class="log-item-title">' + esc(l.title) + '</div>' +
-            '<div class="log-item-sub">' + esc(l.date) + ' · ' + esc(calcRatio(l.specs)) + ' · ' + esc(l.specs.grinder) + ' ' + esc(formatGrind(l.specs)) + '</div>' +
-          '</div>';
-        }).join('');
-      }
-
-      function openModal(html) {
-        closeAllOverlays();
-        document.getElementById('backdrop').hidden = false;
-        document.getElementById('modal-wrap').hidden = false;
-        document.getElementById('modal-card').innerHTML = html;
-      }
-
-      function openTextModal(title, desc, text) {
-        openModal(
-          '<h3 class="modal-title">' + esc(title) + '</h3>' +
-          '<div style="font-size:12.5px;color:var(--text-2)">' + esc(desc) + '</div>' +
-          '<textarea id="modal-ta" class="modal-textarea" readonly>' + esc(text) + '</textarea>' +
-          '<div style="display:flex;justify-content:flex-end;gap:8px">' +
-            '<button type="button" class="btn" id="m-close">닫기</button>' +
-            '<button type="button" class="btn primary" id="m-copy">복사</button>' +
-          '</div>'
-        );
-        document.getElementById('m-close').onclick = closeAllOverlays;
-        document.getElementById('m-copy').onclick = function () {
-          copyTextSafe(document.getElementById('modal-ta').value, '클립보드에 복사했습니다.');
-        };
-      }
-
-      function showToast(msg, undoLabel, onUndo) {
-        var toast = document.getElementById('toast');
-        var tText = document.getElementById('toast-text');
-        var tBtn = document.getElementById('toast-undo');
-        if (state.undoTimer) clearTimeout(state.undoTimer);
-        tText.textContent = msg;
-        if (undoLabel && onUndo) {
-          tBtn.hidden = false;
-          tBtn.textContent = undoLabel;
-          tBtn.onclick = function () {
-            onUndo();
-            toast.hidden = true;
-          };
-        } else {
-          tBtn.hidden = true;
+      function updateWheelHighlight(idx) {
+        var sc = $('wheel-scroller');
+        if (!sc || !state.wheelCat) return;
+        var list = ensurePresets()[state.wheelCat];
+        var safeIdx = clamp(idx, 0, list.length - 1);
+        state.wheelIndex = safeIdx;
+        var opts = sc.querySelectorAll('.wheel-option');
+        for (var i = 0; i < opts.length; i++) {
+          opts[i].classList.toggle('is-selected', i === safeIdx);
         }
-        toast.hidden = false;
-        state.undoTimer = setTimeout(function () {
-          toast.hidden = true;
-        }, 4000);
       }
 
-      // =====================================================================
-      // 7. WHEEL PICKER BOTTOM SHEET (로스팅/가공, 드리퍼, 그라인더)
-      // =====================================================================
-      var ROW_H = 44;
-
-      function openWheel(cat) {
-        var log = getCurrentLog();
-        if (!log) return;
-        var meta = PRESET_LABELS[cat];
-        if (!meta) return;
-
-        closeAllOverlays();
-        state.wheelCat = cat;
-        state.wheelManage = false;
-        var list = state.presets[cat];
-        var cur = log.specs[meta.field];
-        var idx = list.indexOf(cur);
-        state.wheelIndex = idx >= 0 ? idx : 0;
-        state.wheelDraftVal = list[state.wheelIndex] || '';
-
-        document.getElementById('wheel-title').textContent = meta.title;
-        document.getElementById('wheel-add-input').placeholder = meta.placeholder;
-        document.getElementById('wheel-add-input').value = '';
-        document.getElementById('btn-wheel-manage').textContent = '목록 관리';
-        document.getElementById('wheel-body-picker').hidden = false;
-        document.getElementById('wheel-body-manage').hidden = true;
-
-        document.getElementById('backdrop').hidden = false;
-        document.getElementById('wheel-sheet').hidden = false;
-
-        renderWheelItems();
-        setTimeout(function () {
-          var sc = document.getElementById('wheel-scroller');
-          if (sc) {
-            sc.scrollTop = state.wheelIndex * ROW_H;
-            applyWheelDepth();
-          }
-        }, 20);
-      }
-
-      function renderWheelItems() {
-        var sc = document.getElementById('wheel-scroller');
-        var list = state.presets[state.wheelCat] || [];
-        sc.innerHTML = list.map(function (item, idx) {
-          return '<div class="wheel-item' + (idx === state.wheelIndex ? ' selected' : '') + '" data-widx="' + idx + '">' + esc(item) + '</div>';
-        }).join('');
-      }
-
-      function applyWheelDepth() {
-        var sc = document.getElementById('wheel-scroller');
-        if (!sc) return;
-        var center = sc.scrollTop / ROW_H;
-        var nearest = Math.round(center);
-        var list = state.presets[state.wheelCat] || [];
-        state.wheelIndex = Math.max(0, Math.min(list.length - 1, nearest));
-        state.wheelDraftVal = list[state.wheelIndex] || '';
-
-        var kids = sc.children;
-        for (var i = 0; i < kids.length; i++) {
-          var d = i - center;
-          var ad = Math.abs(d);
-          kids[i].style.opacity = String(Math.max(0.25, 1 - ad * 0.28));
-          kids[i].style.transform = 'scale(' + Math.max(0.84, 1 - ad * 0.07) + ')';
-          if (i === state.wheelIndex) kids[i].classList.add('selected');
-          else kids[i].classList.remove('selected');
+      function renderWheelOptions() {
+        var sc = $('wheel-scroller');
+        if (!sc || !state.wheelCat) return;
+        var list = ensurePresets()[state.wheelCat];
+        var html = '<div class="wheel-spacer"></div>';
+        for (var i = 0; i < list.length; i++) {
+          html += '<button type="button" class="wheel-option' + (i === state.wheelIndex ? ' is-selected' : '') + '" data-action="wheel-pick" data-idx="' + i + '">' + esc(list[i]) + '</button>';
         }
+        html += '<div class="wheel-spacer"></div>';
+        sc.innerHTML = html;
       }
 
       function renderWheelManage() {
-        var cat = state.wheelCat;
-        var list = state.presets[cat] || [];
-        var el = document.getElementById('wheel-manage-list');
-        var curVal = getCurrentLog().specs[PRESET_LABELS[cat].field];
-
-        el.innerHTML = list.map(function (item, idx) {
-          return '<div class="manage-row">' +
-            '<span class="drag-handle" aria-label="순서 표시">⋮⋮</span>' +
-            '<span class="manage-name' + (item === curVal ? ' active' : '') + '" data-mpick="' + idx + '">' + esc(item) + '</span>' +
-            '<button type="button" class="btn sm" data-mmove="' + idx + ':-1" aria-label="위로">↑</button>' +
-            '<button type="button" class="btn sm" data-mmove="' + idx + ':1" aria-label="아래로">↓</button>' +
-            '<button type="button" class="btn sm soft-danger" data-mdel="' + idx + '">삭제</button>' +
+        var listEl = $('wheel-manage-list');
+        if (!listEl || !state.wheelCat) return;
+        var list = ensurePresets()[state.wheelCat];
+        var cur = getLog().specs[state.wheelCat];
+        var html = '';
+        for (var i = 0; i < list.length; i++) {
+          var it = list[i];
+          html += '<div class="manage-row">' +
+            '<button type="button" class="manage-name' + (it === cur ? ' active' : '') + '" data-action="manage-select" data-idx="' + i + '">' + esc(it) + '</button>' +
+            '<button type="button" class="btn sm" data-action="manage-move" data-idx="' + i + '" data-dir="-1" aria-label="위로">▲</button>' +
+            '<button type="button" class="btn sm" data-action="manage-move" data-idx="' + i + '" data-dir="1" aria-label="아래로">▼</button>' +
+            '<button type="button" class="btn sm soft-danger" data-action="manage-delete" data-idx="' + i + '">삭제</button>' +
           '</div>';
-        }).join('');
+        }
+        listEl.innerHTML = html;
+      }
+
+      function openWheel(cat) {
+        if (!PRESET_META[cat]) return;
+        var presets = ensurePresets();
+        var list = presets[cat];
+        var cur = String(getLog().specs[cat] || '').trim();
+        if (cur && list.indexOf(cur) === -1) list.push(cur);
+
+        state.wheelCat = cat;
+        state.wheelManage = false;
+        state.wheelIndex = Math.max(0, list.indexOf(cur));
+
+        if ($('wheel-title')) $('wheel-title').textContent = PRESET_META[cat].title;
+        if ($('wheel-add-input')) {
+          $('wheel-add-input').placeholder = PRESET_META[cat].placeholder;
+          $('wheel-add-input').value = '';
+        }
+        if ($('btn-wheel-manage')) $('btn-wheel-manage').textContent = '목록 관리';
+        if ($('wheel-body-picker')) $('wheel-body-picker').hidden = false;
+        if ($('wheel-body-manage')) $('wheel-body-manage').hidden = true;
+
+        renderWheelOptions();
+        openOverlay('overlay-wheel');
+
+        var sc = $('wheel-scroller');
+        var targetTop = state.wheelIndex * WHEEL_ROW_H;
+        if (sc) {
+          sc.scrollTop = targetTop;
+          requestAnimationFrame(function () {
+            sc.scrollTop = targetTop;
+            updateWheelHighlight(state.wheelIndex);
+          });
+        }
       }
 
       // =====================================================================
-      // 8. AI FEEDBACK (Graceful Fallback when API unavailable)
+      // 7. GRIND FINE-TUNE SHEET, WATER SHEET, STEP OPTIONS, DOT COLOR
       // =====================================================================
-      function requestAIFeedback() {
-        var log = getCurrentLog();
-        if (!log) return;
-        var out = document.getElementById('ai-output');
-        out.innerHTML = '<div class="ai-fallback">외부 정적 호스팅 또는 API 미연결 환경에서는 직접 호출 대신 아래 <strong>제미나이 질문용 복사</strong> 버튼을 눌러 채팅에 붙여넣으면, 원두·분쇄도·타임라인 전체를 바탕으로 상세 피드백을 받을 수 있습니다.</div>';
-        showToast('제미나이 질문용 복사 버튼으로 이어서 질문해 보세요.');
+      function openGrindSheet() {
+        var sp = getLog().specs;
+        var draftVal = sp.grindValue ? String(sp.grindValue) : '18';
+        var draftUnit = sp.grindUnit || '클릭';
+
+        var panel = $('sheet-panel');
+        if (!panel) return;
+
+        var unitChips = '';
+        for (var i = 0; i < GRIND_UNITS.length; i++) {
+          var u = GRIND_UNITS[i];
+          unitChips += '<button type="button" class="chip-btn' + (u === draftUnit ? ' active' : '') + '" data-action="grind-unit" data-unit="' + esc(u) + '">' + esc(u) + '</button>';
+        }
+
+        panel.innerHTML = sheetHeadHtml('분쇄도 조절') +
+          '<div class="sheet-body">' +
+            '<div class="mini-field"><label for="draft-grind-input">분쇄도 숫자</label>' +
+              '<input id="draft-grind-input" class="mini-input" type="text" inputmode="decimal" value="' + esc(draftVal) + '" />' +
+            '</div>' +
+            '<div class="nudge-row">' +
+              '<button type="button" class="nudge-btn" data-action="grind-step" data-delta="-1">-1</button>' +
+              '<button type="button" class="nudge-btn" data-action="grind-step" data-delta="-0.5">-0.5</button>' +
+              '<button type="button" class="nudge-btn" data-action="grind-step" data-delta="0.5">+0.5</button>' +
+              '<button type="button" class="nudge-btn" data-action="grind-step" data-delta="1">+1</button>' +
+            '</div>' +
+            '<div><div style="font-size:11.5px;color:var(--muted);margin-bottom:6px">단위</div><div id="grind-unit-chips" class="chip-row">' + unitChips + '</div></div>' +
+            '<button type="button" class="btn primary full" data-action="grind-apply">적용</button>' +
+          '</div>';
+
+        panel.setAttribute('data-draft-unit', draftUnit);
+        openOverlay('overlay-sheet');
+      }
+
+      function openWaterSheet(idx) {
+        var st = getLog().timeline[idx];
+        if (!st) return;
+        var panel = $('sheet-panel');
+        if (!panel) return;
+
+        panel.innerHTML = sheetHeadHtml('누적 물량 바 편집') +
+          '<div class="sheet-body">' +
+            '<div class="water-inputs-grid">' +
+              '<div class="mini-field"><label for="draft-w-cur">누적 물량 (g)</label>' +
+                '<input id="draft-w-cur" class="mini-input" type="text" inputmode="decimal" value="' + esc(st.water) + '" placeholder="예: 300" />' +
+              '</div>' +
+              '<div class="mini-field"><label for="draft-w-from">투톤 시작 (g)</label>' +
+                '<input id="draft-w-from" class="mini-input" type="text" inputmode="decimal" value="' + esc(st.twoToneFrom) + '" placeholder="예: 200" />' +
+              '</div>' +
+            '</div>' +
+            '<div class="water-checks">' +
+              '<label><input id="draft-w-approx" type="checkbox"' + (st.approx ? ' checked' : '') + ' /> ~ 근사 표시</label>' +
+              '<label><input id="draft-w-twotone" type="checkbox"' + (st.twoTone ? ' checked' : '') + ' /> 투톤(침지) 바</label>' +
+              '<label><input id="draft-w-done" type="checkbox"' + (st.done ? ' checked' : '') + ' /> 완료 ✓ 표시</label>' +
+            '</div>' +
+            '<button type="button" class="btn primary full" data-action="water-apply" data-idx="' + idx + '">적용</button>' +
+          '</div>';
+
+        openOverlay('overlay-sheet');
+      }
+
+      function openDotModal(idx) {
+        var st = getLog().timeline[idx];
+        if (!st) return;
+        var card = $('modal-card');
+        if (!card) return;
+        var swatches = '';
+        for (var i = 0; i < DOT_COLORS.length; i++) {
+          var c = DOT_COLORS[i];
+          swatches += '<button type="button" class="color-swatch' + (st.color === c.id ? ' active' : '') + '" style="background:' + c.hex + '" data-action="pick-dot" data-idx="' + idx + '" data-color="' + c.id + '" aria-label="' + c.name + '"></button>';
+        }
+        card.innerHTML = modalHeadHtml('도트 색상 선택') + '<div class="color-row">' + swatches + '</div>';
+        openOverlay('overlay-modal');
+      }
+
+      function openStepOptionsModal(idx) {
+        var log = getLog();
+        var st = log.timeline[idx];
+        if (!st) return;
+        var card = $('modal-card');
+        if (!card) return;
+
+        card.innerHTML = modalHeadHtml('단계 옵션') +
+          '<div class="opt-grid">' +
+            '<button type="button" class="btn" data-action="step-opt" data-opt="badge" data-idx="' + idx + '">' + (st.badge ? '배지 숨기기' : 'Closed/Open 배지') + '</button>' +
+            '<button type="button" class="btn" data-action="step-opt" data-opt="water" data-idx="' + idx + '">' + (st.hasWater ? '물량 바 숨기기' : '물량 바 추가') + '</button>' +
+            '<button type="button" class="btn" data-action="step-opt" data-opt="callout" data-idx="' + idx + '">' + (st.hasCallout ? '블루 콜아웃 제거' : '블루 콜아웃 추가') + '</button>' +
+            '<button type="button" class="btn" data-action="step-opt" data-opt="target" data-idx="' + idx + '">' + (st.hasTarget ? '목표 카드 제거' : '목표 카드 추가') + '</button>' +
+            '<button type="button" class="btn" data-action="step-opt" data-opt="up" data-idx="' + idx + '">위로 이동</button>' +
+            '<button type="button" class="btn" data-action="step-opt" data-opt="down" data-idx="' + idx + '">아래로 이동</button>' +
+          '</div>' +
+          '<button type="button" class="btn soft-danger full" data-action="step-opt" data-opt="delete" data-idx="' + idx + '">이 단계 삭제</button>';
+
+        openOverlay('overlay-modal');
       }
 
       // =====================================================================
-      // 9. EVENT BINDINGS
+      // 8. PROMPT BUILDER, CLIPBOARD FALLBACK & AI BARISTA
+      // =====================================================================
+      function buildGeminiPrompt(log) {
+        var sp = log.specs;
+        var ratio = computeRatio(sp.dose, sp.water);
+        var lines = [
+          '아래 스페셜티 커피 핸드드립 브루잉 일지를 보고 ① 추출 진단, ② 다음 추출 추천 조정안(분쇄도·온도·시간·비율), ③ 한 줄 팁을 알려줘.',
+          '',
+          '[기본 정보]',
+          '- 날짜/제목: ' + (log.date || '-') + ' / ' + (log.title || '-'),
+          '- 원두: ' + (sp.bean || '-') + ' (' + (sp.roast || '-') + ')',
+          '- 드리퍼: ' + (sp.dripper || '-'),
+          '- 그라인더/분쇄도: ' + (sp.grinder || '-') + ' / ' + formatGrind(sp),
+          '- 도징/물량/비율: ' + (sp.dose || '-') + 'g / ' + (sp.water || '-') + 'g (' + ratio + ')',
+          '- 물 온도: ' + (sp.temp || '-') + '°C',
+          '',
+          '[브루잉 타임라인]'
+        ];
+
+        for (var i = 0; i < log.timeline.length; i++) {
+          var st = log.timeline[i];
+          var head = (i + 1) + '. [' + (st.time || '-') + '] ' + (st.badge ? '(' + st.badge + ') ' : '') + (st.title || '');
+          if (st.hasWater && st.water) head += ' — 누적 ' + (st.approx ? '~' : '') + st.water + 'g' + (st.done ? ' 완료' : '');
+          lines.push(head);
+          if (st.desc) lines.push('   · ' + st.desc.replace(/\n/g, ' / '));
+          if (st.hasCallout && st.callout) lines.push('   · [온도 조절] ' + st.callout.replace(/\n/g, ' '));
+          if (st.hasTarget && st.targetTime) lines.push('   · [목표] ' + st.targetTime + ' ' + (st.targetLabel || ''));
+        }
+
+        var sc = log.tasting.scores;
+        var scTxt = SCORE_DIMS.map(function (d) { return d.label + ' ' + (sc[d.key] || '-') + '/5'; }).join(', ');
+        lines.push('', '[테이스팅 노트]');
+        lines.push('- 점수: ' + scTxt);
+        lines.push('- 향미 태그: ' + (log.tasting.tags.length ? log.tasting.tags.join(', ') : '없음'));
+        lines.push('- 메모: ' + (log.tasting.memo || '없음'));
+        return lines.join('\n');
+      }
+
+      function openManualCopyModal(text) {
+        var card = $('modal-card');
+        if (!card) return;
+        card.innerHTML = modalHeadHtml('직접 복사하기') +
+          '<div style="font-size:12.5px;color:var(--text-2)">아래 상자를 길게 눌러 전체 선택 후 복사해 주세요.</div>' +
+          '<textarea id="manual-copy-area" class="modal-textarea" readonly>' + esc(text) + '</textarea>' +
+          '<button type="button" class="btn primary full" data-action="close-overlay">닫기</button>';
+        openOverlay('overlay-modal');
+      }
+
+      function copyTextSafe(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(okMsg || '복사했습니다.');
+          }).catch(function () {
+            fallbackCopy(text, okMsg);
+          });
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+
+      function fallbackCopy(text, okMsg) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) { showToast(okMsg || '복사했습니다.'); return; }
+        } catch (e) {}
+        openManualCopyModal(text);
+      }
+
+      function openPreviewPromptModal() {
+        var card = $('modal-card');
+        if (!card) return;
+        card.innerHTML = modalHeadHtml('제미나이 질문용 미리보기') +
+          '<textarea id="preview-prompt-area" class="modal-textarea">' + esc(buildGeminiPrompt(getLog())) + '</textarea>' +
+          '<button type="button" class="btn primary full" data-action="copy-preview">복사하기</button>';
+        openOverlay('overlay-modal');
+      }
+
+      async function callGeminiAPI(contents) {
+        var apiKey = '';
+        var apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=' + apiKey;
+        var payload = {
+          contents: contents,
+          systemInstruction: {
+            parts: [{ text: '당신은 한국 스페셜티 커피 챔피언십 수준의 친절하고 분석적인 바리스타입니다. 사용자의 브루잉 일지를 보고 ① 추출 진단, ② 다음 추출 추천 조정안(분쇄도·온도·시간·비율), ③ 한 줄 팁을 간결하고 실용적인 한국어로 답하세요.' }]
+          }
+        };
+        var delays = [1000, 2000, 4000];
+        for (var attempt = 0; attempt <= delays.length; attempt++) {
+          var res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            var data = await res.json();
+            var text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+            if (text) return text;
+            throw new Error('응답이 비어 있습니다.');
+          }
+          if ((res.status === 429 || res.status >= 500) && attempt < delays.length) {
+            await new Promise(function (r) { setTimeout(r, delays[attempt]); });
+            continue;
+          }
+          throw new Error('API_UNAVAILABLE');
+        }
+      }
+
+      async function requestAIFeedback() {
+        var btn = $('btn-ai-feedback');
+        var resBox = $('ai-result');
+        var chatWrap = $('ai-chat-wrap');
+        var chatLog = $('ai-chat-log');
+        if (!btn || !resBox) return;
+
+        btn.disabled = true;
+        btn.textContent = 'AI 바리스타 분석 중...';
+        resBox.hidden = false;
+        resBox.textContent = '레시피와 테이스팅 노트를 분석하고 있습니다...';
+
+        var prompt = buildGeminiPrompt(getLog());
+        state.aiHistory = [{ role: 'user', parts: [{ text: prompt }] }];
+
+        try {
+          var reply = await callGeminiAPI(state.aiHistory);
+          state.aiHistory.push({ role: 'model', parts: [{ text: reply }] });
+          resBox.textContent = reply;
+          if (chatWrap) chatWrap.hidden = false;
+          if (chatLog) chatLog.innerHTML = '';
+        } catch (err) {
+          resBox.textContent = '외부 호스팅(홈 화면 앱) 환경에서는 보안상 API 키가 포함되지 않아 직접 분석이 제한됩니다.\n\n위의 [제미나이 질문용 레시피 복사] 버튼을 눌러 제미나이 채팅창에 붙여넣으면 동일한 바리스타 피드백을 바로 받으실 수 있습니다.';
+          if (chatWrap) chatWrap.hidden = true;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'AI 바리스타 피드백 받기';
+        }
+      }
+
+      async function sendAIChat() {
+        var inp = $('ai-chat-input');
+        var logEl = $('ai-chat-log');
+        var btn = $('btn-ai-send');
+        if (!inp || !logEl || !btn) return;
+        var q = inp.value.trim();
+        if (!q) return;
+
+        inp.value = '';
+        var uDiv = document.createElement('div');
+        uDiv.className = 'ai-bubble user';
+        uDiv.textContent = q;
+        logEl.appendChild(uDiv);
+
+        var mDiv = document.createElement('div');
+        mDiv.className = 'ai-bubble model';
+        mDiv.textContent = '답변 작성 중...';
+        logEl.appendChild(mDiv);
+        logEl.scrollTop = logEl.scrollHeight;
+
+        state.aiHistory.push({ role: 'user', parts: [{ text: q }] });
+        btn.disabled = true;
+        try {
+          var reply = await callGeminiAPI(state.aiHistory);
+          state.aiHistory.push({ role: 'model', parts: [{ text: reply }] });
+          mDiv.textContent = reply;
+        } catch (err) {
+          mDiv.textContent = '연결할 수 없습니다. 레시피 복사 버튼으로 제미나이 채팅에서 이어서 질문해 주세요.';
+        } finally {
+          btn.disabled = false;
+          logEl.scrollTop = logEl.scrollHeight;
+        }
+      }
+
+      // =====================================================================
+      // 9. DRAWER, DELETE CONFIRM & JSON BACKUP RESTORE
+      // =====================================================================
+      function renderDrawerLogs() {
+        var list = $('drawer-log-list');
+        if (!list) return;
+        var html = '';
+        for (var i = 0; i < state.logs.length; i++) {
+          var l = state.logs[i];
+          html += '<button type="button" class="log-item' + (l.id === state.currentId ? ' active' : '') + '" data-action="select-log" data-id="' + esc(l.id) + '">' +
+            '<div class="log-item-title">' + esc(l.title || '제목 없음') + '</div>' +
+            '<div class="log-item-sub">' + esc(l.date || '') + ' · ' + esc(l.specs.dripper || '') + ' · ' + esc(computeRatio(l.specs.dose, l.specs.water)) + '</div>' +
+          '</button>';
+        }
+        list.innerHTML = html;
+      }
+
+      function openDeleteLogModal() {
+        var card = $('modal-card');
+        if (!card) return;
+        var cur = getLog();
+        card.innerHTML = modalHeadHtml('일지 삭제') +
+          '<div style="font-size:13.5px;color:var(--text-2);line-height:1.5">"' + esc(cur.title || '현재 일지') + '" 기록을 삭제할까요?</div>' +
+          '<div style="display:flex;gap:8px">' +
+            '<button type="button" class="btn" style="flex:1" data-action="close-overlay">취소</button>' +
+            '<button type="button" class="btn soft-danger" style="flex:1" data-action="confirm-delete-log">삭제</button>' +
+          '</div>';
+        openOverlay('overlay-modal');
+      }
+
+      function openImportTextModal() {
+        var card = $('modal-card');
+        if (!card) return;
+        card.innerHTML = modalHeadHtml('텍스트로 백업 복원') +
+          '<div style="font-size:12.5px;color:var(--text-2)">복사해 둔 JSON 백업 코드를 붙여넣으세요.</div>' +
+          '<textarea id="import-json-area" class="modal-textarea" placeholder=\'{"app":"brew-log", ...}\'></textarea>' +
+          '<button type="button" class="btn primary full" data-action="parse-import-text">다음 (복원 방식 선택)</button>';
+        openOverlay('overlay-modal');
+      }
+
+      var pendingRestoreData = null;
+
+      function promptRestore(jsonText) {
+        try {
+          var parsed = JSON.parse(jsonText);
+          var logsArr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.logs) ? parsed.logs : null);
+          if (!logsArr || logsArr.length === 0) throw new Error('유효한 일지 목록이 없습니다.');
+          pendingRestoreData = {
+            logs: logsArr.map(migrateLog),
+            presets: (parsed && parsed.presets) ? parsed.presets : null
+          };
+          var card = $('modal-card');
+          if (!card) return;
+          card.innerHTML = modalHeadHtml('백업 복원 방식 선택') +
+            '<div style="font-size:13.5px;color:var(--text-2);line-height:1.5">' + pendingRestoreData.logs.length + '개의 일지가 확인되었습니다. 어떻게 복원할까요?</div>' +
+            '<button type="button" class="btn primary full" data-action="restore-merge">병합하기 (기존 유지 + 새 일지 추가)</button>' +
+            '<button type="button" class="btn soft-danger full" data-action="restore-overwrite">덮어쓰기 (현재 기록 전체 교체)</button>';
+          openOverlay('overlay-modal');
+        } catch (err) {
+          showToast('JSON 형식을 읽을 수 없습니다: ' + (err && err.message ? err.message : '오류'));
+        }
+      }
+
+      // =====================================================================
+      // 10. EVENT BINDINGS (Clean Delegation, Zero Global Touch Hijacking)
       // =====================================================================
       function bindEvents() {
-        // Header
-        document.getElementById('btn-menu').onclick = openDrawer;
-        document.getElementById('btn-close-drawer').onclick = closeAllOverlays;
-        document.getElementById('backdrop').onclick = closeAllOverlays;
-        document.getElementById('btn-copy-top').onclick = function () {
-          copyTextSafe(buildGeminiPrompt(getCurrentLog()), '제미나이 질문용 레시피를 복사했습니다.');
-        };
-        document.getElementById('btn-dup-top').onclick = function () {
-          var cur = getCurrentLog();
+        on('btn-error-close', 'click', hideErrorCard);
+        on('btn-error-reset', 'click', function () {
+          safeRemove(STORAGE_KEY);
+          hideErrorCard();
+          closeAllOverlays();
+          initData(true);
+          renderAll();
+          showToast('저장 데이터를 초기화하고 기본 샘플로 복구했습니다.');
+        });
+
+        // Header actions
+        on('btn-menu', 'click', function () {
+          renderDrawerLogs();
+          openOverlay('overlay-drawer');
+        });
+        on('btn-copy-top', 'click', function () {
+          copyTextSafe(buildGeminiPrompt(getLog()), '제미나이 질문용 레시피를 복사했습니다.');
+        });
+        on('btn-dup-top', 'click', function () {
+          var cur = getLog();
           var dup = clone(cur);
           dup.id = 'log-' + Date.now();
-          dup.title = cur.title + ' (사본)';
+          dup.title = (cur.title || '브루잉 일지') + ' (사본)';
           state.logs.unshift(dup);
           state.currentId = dup.id;
-          saveAll();
+          persistNow();
           renderAll();
           showToast('현재 일지를 복제했습니다.');
-        };
-        document.getElementById('btn-del-top').onclick = function () {
-          openModal(
-            '<h3 class="modal-title">일지를 삭제할까요?</h3>' +
-            '<div style="font-size:13px;color:var(--text-2)">삭제 후 4초 동안 하단 토스트에서 되돌릴 수 있습니다.</div>' +
-            '<div style="display:flex;justify-content:flex-end;gap:8px">' +
-              '<button type="button" class="btn" id="del-no">취소</button>' +
-              '<button type="button" class="btn soft-danger" id="del-yes">삭제</button>' +
-            '</div>'
-          );
-          document.getElementById('del-no').onclick = closeAllOverlays;
-          document.getElementById('del-yes').onclick = function () {
-            var idx = state.logs.findIndex(function (l) { return l.id === state.currentId; });
-            var removed = state.logs.splice(idx, 1)[0];
-            if (state.logs.length === 0) state.logs.push(createSampleLog());
-            state.currentId = state.logs[0].id;
-            saveAll();
-            closeAllOverlays();
-            renderAll();
-            showToast('일지를 삭제했습니다.', '되돌리기', function () {
-              state.logs.splice(idx, 0, removed);
-              state.currentId = removed.id;
-              saveAll();
-              renderAll();
-            });
-          };
-        };
+        });
+        on('btn-del-top', 'click', openDeleteLogModal);
 
-        // Tip
-        document.getElementById('btn-close-tip').onclick = function () {
-          document.getElementById('tip-banner').hidden = true;
-          safeSetItem(TIP_KEY, '1');
-        };
+        // Header always-mounted inputs
+        on('hdr-date', 'input', function (e) { getLog().date = e.target.value; scheduleSave(); });
+        on('hdr-title', 'input', function (e) { getLog().title = e.target.value; scheduleSave(); });
 
-        // Specs toggle
-        document.getElementById('specs-toggle').onclick = function () {
+        // Specs collapse
+        on('specs-toggle', 'click', function () {
           state.specsCollapsed = !state.specsCollapsed;
-          renderSpecs();
-        };
-
-        // Delegated clicks on app
-        document.getElementById('app').addEventListener('click', function (e) {
-          var target = e.target;
-          var wheelBtn = target.closest('[data-wheel]');
-          if (wheelBtn) {
-            openWheel(wheelBtn.getAttribute('data-wheel'));
-            return;
-          }
-          var editEl = target.closest('[data-edit]');
-          if (editEl) {
-            var parts = editEl.getAttribute('data-edit').split(':');
-            state.editing = { zone: parts[0], field: parts[1] };
-            renderHeader();
-            renderSpecs();
-            return;
-          }
-          var stepEdit = target.closest('[data-step-edit]');
-          if (stepEdit) {
-            var sp = stepEdit.getAttribute('data-step-edit').split(':');
-            state.editing = { zone: 'tl', field: sp[0], idx: Number(sp[1]) };
-            renderTimeline();
-            return;
-          }
-          var dotEl = target.closest('[data-dot-idx]');
-          if (dotEl) {
-            var dIdx = Number(dotEl.getAttribute('data-dot-idx'));
-            var st = getCurrentLog().timeline[dIdx];
-            openModal(
-              '<h3 class="modal-title">단계 색상 선택</h3>' +
-              '<div class="color-row">' +
-                DOT_COLORS.map(function (c) {
-                  return '<button type="button" class="color-swatch' + (st.color === c.id ? ' active' : '') + '" data-pick-color="' + c.id + '" style="background:' + c.hex + '"></button>';
-                }).join('') +
-              '</div>'
-            );
-            document.getElementById('modal-card').querySelectorAll('[data-pick-color]').forEach(function (b) {
-              b.onclick = function () {
-                st.color = b.getAttribute('data-pick-color');
-                saveAll();
-                closeAllOverlays();
-                renderTimeline();
-              };
-            });
-            return;
-          }
-          var badgeEl = target.closest('[data-badge-idx]');
-          if (badgeEl) {
-            var bIdx = Number(badgeEl.getAttribute('data-badge-idx'));
-            var bst = getCurrentLog().timeline[bIdx];
-            bst.badge = bst.badge === 'Closed' ? 'Open' : 'Closed';
-            saveAll();
-            renderTimeline();
-            return;
-          }
-          var waterEl = target.closest('[data-water-idx]');
-          if (waterEl) {
-            var wIdx = Number(waterEl.getAttribute('data-water-idx'));
-            var wst = getCurrentLog().timeline[wIdx];
-            openModal(
-              '<h3 class="modal-title">누적 물량 편집</h3>' +
-              '<input id="mw-val" class="spec-input" type="number" inputmode="numeric" value="' + esc(wst.water === null ? '' : wst.water) + '" placeholder="예: 120" />' +
-              '<label style="display:flex;align-items:center;gap:8px;font-size:13px"><input id="mw-approx" type="checkbox"' + (wst.approx ? ' checked' : '') + ' /> 약(~) 근사 표시</label>' +
-              '<label style="display:flex;align-items:center;gap:8px;font-size:13px"><input id="mw-two" type="checkbox"' + (wst.twoTone ? ' checked' : '') + ' /> 투톤(침지) 구간 표시</label>' +
-              '<label style="display:flex;align-items:center;gap:8px;font-size:13px"><input id="mw-done" type="checkbox"' + (wst.done ? ' checked' : '') + ' /> 완료 ✓ 표시</label>' +
-              '<div style="display:flex;justify-content:flex-end;gap:8px">' +
-                '<button type="button" class="btn" id="mw-cancel">취소</button>' +
-                '<button type="button" class="btn primary" id="mw-save">저장</button>' +
-              '</div>'
-            );
-            document.getElementById('mw-cancel').onclick = closeAllOverlays;
-            document.getElementById('mw-save').onclick = function () {
-              var v = document.getElementById('mw-val').value;
-              wst.water = v === '' ? null : Number(v);
-              wst.approx = document.getElementById('mw-approx').checked;
-              wst.twoTone = document.getElementById('mw-two').checked;
-              wst.done = document.getElementById('mw-done').checked;
-              saveAll();
-              closeAllOverlays();
-              renderTimeline();
-            };
-            return;
-          }
-          var moreEl = target.closest('[data-more-idx]');
-          if (moreEl) {
-            var mIdx = Number(moreEl.getAttribute('data-more-idx'));
-            var log = getCurrentLog();
-            var mst = log.timeline[mIdx];
-            openModal(
-              '<h3 class="modal-title">단계 옵션: ' + esc(mst.title) + '</h3>' +
-              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
-                '<button type="button" class="btn" id="opt-badge">' + (mst.badge ? '배지 숨기기' : '배지 추가') + '</button>' +
-                '<button type="button" class="btn" id="opt-water">' + (mst.water !== null ? '물량 바 숨기기' : '물량 바 추가') + '</button>' +
-                '<button type="button" class="btn" id="opt-call">' + (mst.callout ? '콜아웃 삭제' : '블루 콜아웃 추가') + '</button>' +
-                '<button type="button" class="btn" id="opt-dup">단계 복제</button>' +
-                '<button type="button" class="btn" id="opt-up">위로 이동</button>' +
-                '<button type="button" class="btn" id="opt-down">아래로 이동</button>' +
-              '</div>' +
-              '<button type="button" class="btn soft-danger full" id="opt-del">이 단계 삭제</button>'
-            );
-            document.getElementById('opt-badge').onclick = function () { mst.badge = mst.badge ? '' : 'Open'; saveAll(); closeAllOverlays(); renderTimeline(); };
-            document.getElementById('opt-water').onclick = function () { mst.water = mst.water !== null ? null : 100; saveAll(); closeAllOverlays(); renderTimeline(); };
-            document.getElementById('opt-call').onclick = function () { mst.callout = mst.callout ? '' : '여기에 메모를 입력하세요'; saveAll(); closeAllOverlays(); renderTimeline(); };
-            document.getElementById('opt-dup').onclick = function () { var c = clone(mst); c.id = 'st-' + Date.now(); log.timeline.splice(mIdx + 1, 0, c); saveAll(); closeAllOverlays(); renderTimeline(); };
-            document.getElementById('opt-up').onclick = function () { if (mIdx > 0) { var t = log.timeline.splice(mIdx, 1)[0]; log.timeline.splice(mIdx - 1, 0, t); saveAll(); } closeAllOverlays(); renderTimeline(); };
-            document.getElementById('opt-down').onclick = function () { if (mIdx < log.timeline.length - 1) { var t = log.timeline.splice(mIdx, 1)[0]; log.timeline.splice(mIdx + 1, 0, t); saveAll(); } closeAllOverlays(); renderTimeline(); };
-            document.getElementById('opt-del').onclick = function () {
-              var removed = log.timeline.splice(mIdx, 1)[0];
-              saveAll();
-              closeAllOverlays();
-              renderTimeline();
-              showToast('단계를 삭제했습니다.', '되돌리기', function () {
-                log.timeline.splice(mIdx, 0, removed);
-                saveAll();
-                renderTimeline();
-              });
-            };
-            return;
-          }
-          var rateEl = target.closest('[data-rate]');
-          if (rateEl) {
-            var rp = rateEl.getAttribute('data-rate').split(':');
-            getCurrentLog().tasting[rp[0]] = Number(rp[1]);
-            saveAll();
-            renderTasting();
-            return;
-          }
-          var tagEl = target.closest('[data-tag]');
-          if (tagEl) {
-            var tag = tagEl.getAttribute('data-tag');
-            var tags = getCurrentLog().tasting.tags;
-            var ti = tags.indexOf(tag);
-            if (ti === -1) tags.push(tag); else tags.splice(ti, 1);
-            saveAll();
-            renderTasting();
-          }
+          if ($('specs-body')) $('specs-body').hidden = state.specsCollapsed;
+          if ($('specs-chevron')) $('specs-chevron').style.transform = state.specsCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
+          this.setAttribute('aria-expanded', state.specsCollapsed ? 'false' : 'true');
         });
 
-        // Add step
-        document.getElementById('btn-add-step').onclick = function () {
-          getCurrentLog().timeline.push({
-            id: 'st-' + Date.now(), time: '03:00', color: 'mint', badge: '', title: '추가 추출 단계',
-            water: null, approx: false, twoTone: false, done: false, desc: '터치해 내용을 수정하세요', callout: ''
+        // Spec always-mounted inputs
+        on('spec-bean', 'input', function (e) { getLog().specs.bean = e.target.value; scheduleSave(); });
+        on('spec-dose', 'input', function (e) { getLog().specs.dose = e.target.value; updateDerivedMetrics(); scheduleSave(); });
+        on('spec-water', 'input', function (e) { getLog().specs.water = e.target.value; updateDerivedMetrics(); scheduleSave(); });
+        on('spec-temp', 'input', function (e) { getLog().specs.temp = e.target.value; scheduleSave(); });
+        on('btn-open-grind', 'click', openGrindSheet);
+
+        // Timeline always-mounted input delegation (never re-renders while typing)
+        on('timeline-list', 'input', function (e) {
+          var el = e.target;
+          var idxStr = el.getAttribute('data-tl-idx');
+          var field = el.getAttribute('data-tl-field');
+          if (idxStr === null || !field) return;
+          var st = getLog().timeline[Number(idxStr)];
+          if (!st) return;
+          st[field] = el.value;
+          if (el.tagName === 'TEXTAREA') autoResize(el);
+          scheduleSave();
+        });
+
+        on('btn-add-step', 'click', function () {
+          getLog().timeline.push({
+            id: 'st-' + Date.now(),
+            time: '03:00', color: 'mint', badge: '', title: '추가 추출 단계',
+            hasWater: false, water: '', approx: false, twoTone: false, twoToneFrom: '', done: false,
+            desc: '', hasCallout: false, callout: '',
+            hasTarget: false, targetTime: '~3:30', targetLabel: '총 추출 목표', targetNote: '* 시간은 참고 사항 · 맛이 가장 중요한 기준'
           });
-          saveAll();
+          persistNow();
           renderTimeline();
-        };
-
-        // AI Buttons
-        document.getElementById('btn-ai-feedback').onclick = requestAIFeedback;
-        document.getElementById('btn-copy-prompt').onclick = function () {
-          copyTextSafe(buildGeminiPrompt(getCurrentLog()), '제미나이 질문용 레시피를 복사했습니다.');
-        };
-        document.getElementById('btn-preview-prompt').onclick = function () {
-          openTextModal('제미나이 질문용 미리보기', '아래 내용을 복사해 제미나이 채팅에 붙여넣으세요.', buildGeminiPrompt(getCurrentLog()));
-        };
-
-        // Wheel events
-        var sc = document.getElementById('wheel-scroller');
-        var raf = null;
-        sc.addEventListener('scroll', function () {
-          if (raf) cancelAnimationFrame(raf);
-          raf = requestAnimationFrame(applyWheelDepth);
-        }, { passive: true });
-        sc.addEventListener('click', function (e) {
-          var item = e.target.closest('[data-widx]');
-          if (item) {
-            var idx = Number(item.getAttribute('data-widx'));
-            sc.scrollTo({ top: idx * ROW_H, behavior: 'smooth' });
-          }
         });
-        document.getElementById('btn-wheel-cancel').onclick = closeAllOverlays;
-        document.getElementById('btn-wheel-confirm').onclick = function () {
-          if (state.wheelCat) {
-            var field = PRESET_LABELS[state.wheelCat].field;
-            if (state.wheelDraftVal) getCurrentLog().specs[field] = state.wheelDraftVal;
-            saveAll();
-            renderSpecs();
-          }
-          closeAllOverlays();
-        };
-        document.getElementById('btn-wheel-manage').onclick = function () {
-          state.wheelManage = !state.wheelManage;
-          document.getElementById('btn-wheel-manage').textContent = state.wheelManage ? '휠로 돌아가기' : '목록 관리';
-          document.getElementById('wheel-body-picker').hidden = state.wheelManage;
-          document.getElementById('wheel-body-manage').hidden = !state.wheelManage;
-          if (state.wheelManage) renderWheelManage();
-          else { renderWheelItems(); sc.scrollTop = state.wheelIndex * ROW_H; applyWheelDepth(); }
-        };
-        document.getElementById('wheel-add-form').onsubmit = function (e) {
-          e.preventDefault();
-          var inp = document.getElementById('wheel-add-input');
-          var v = inp.value.trim();
-          if (!v || !state.wheelCat) return;
-          var list = state.presets[state.wheelCat];
-          var idx = list.indexOf(v);
-          if (idx === -1) { list.push(v); idx = list.length - 1; saveAll(); showToast('"' + v + '" 항목을 추가했습니다.'); }
-          state.wheelIndex = idx;
-          state.wheelDraftVal = v;
+
+        // Tasting custom tag & memo
+        on('btn-add-tag', 'click', function () {
+          var inp = $('custom-tag-input');
+          if (!inp) return;
+          var val = inp.value.trim();
+          if (!val) return;
+          var tags = getLog().tasting.tags;
+          if (tags.indexOf(val) === -1) tags.push(val);
           inp.value = '';
-          renderWheelItems();
-          sc.scrollTo({ top: idx * ROW_H, behavior: 'smooth' });
-        };
-        document.getElementById('wheel-manage-list').addEventListener('click', function (e) {
-          var list = state.presets[state.wheelCat];
-          if (!list) return;
-          var pick = e.target.closest('[data-mpick]');
-          if (pick) {
-            var pi = Number(pick.getAttribute('data-mpick'));
-            state.wheelIndex = pi;
-            state.wheelDraftVal = list[pi];
-            getCurrentLog().specs[PRESET_LABELS[state.wheelCat].field] = list[pi];
-            saveAll();
-            renderSpecs();
-            state.wheelManage = false;
-            document.getElementById('btn-wheel-manage').textContent = '목록 관리';
-            document.getElementById('wheel-body-picker').hidden = false;
-            document.getElementById('wheel-body-manage').hidden = true;
-            renderWheelItems();
-            return;
-          }
-          var mv = e.target.closest('[data-mmove]');
-          if (mv) {
-            var mp = mv.getAttribute('data-mmove').split(':');
-            var fi = Number(mp[0]), dir = Number(mp[1]);
-            var ti = fi + dir;
-            if (ti >= 0 && ti < list.length) {
-              var tmp = list[fi]; list[fi] = list[ti]; list[ti] = tmp;
-              saveAll();
-              renderWheelManage();
-            }
-            return;
-          }
-          var dl = e.target.closest('[data-mdel]');
-          if (dl) {
-            if (list.length <= 1) { showToast('최소 1개 항목은 남겨두어야 합니다.'); return; }
-            var di = Number(dl.getAttribute('data-mdel'));
-            list.splice(di, 1);
-            saveAll();
-            renderWheelManage();
-          }
+          renderFlavorChips();
+          persistNow();
+        });
+        on('tasting-memo', 'input', function (e) {
+          getLog().tasting.memo = e.target.value;
+          autoResize(e.target);
+          scheduleSave();
         });
 
-        // Drawer events
-        document.getElementById('drawer-log-list').addEventListener('click', function (e) {
-          var item = e.target.closest('[data-select-log]');
-          if (!item) return;
-          state.currentId = item.getAttribute('data-select-log');
-          closeAllOverlays();
-          renderAll();
+        // AI & Prompt buttons
+        on('btn-copy-prompt', 'click', function () {
+          copyTextSafe(buildGeminiPrompt(getLog()), '제미나이 질문용 레시피를 복사했습니다.');
         });
-        document.getElementById('btn-new-log').onclick = function () {
+        on('btn-preview-prompt', 'click', openPreviewPromptModal);
+        on('btn-ai-feedback', 'click', requestAIFeedback);
+        on('btn-ai-send', 'click', sendAIChat);
+
+        // Drawer actions
+        on('btn-new-log', 'click', function () {
           var nl = createSampleLog();
           nl.id = 'log-' + Date.now();
           nl.title = '새 브루잉 일지';
           nl.date = new Date().toISOString().slice(0, 10);
           state.logs.unshift(nl);
           state.currentId = nl.id;
-          saveAll();
+          persistNow();
           closeAllOverlays();
           renderAll();
-        };
-        document.getElementById('btn-export-json').onclick = function () {
-          var payload = JSON.stringify({ app: 'brew-log', version: 2, exportedAt: new Date().toISOString(), logs: state.logs, presets: state.presets }, null, 2);
+        });
+        on('btn-export-json', 'click', function () {
+          var payload = JSON.stringify({
+            app: 'brew-log', version: 2, exportedAt: new Date().toISOString(),
+            logs: state.logs, presets: ensurePresets()
+          }, null, 2);
           try {
             var blob = new Blob([payload], { type: 'application/json' });
             var url = URL.createObjectURL(blob);
@@ -2637,102 +2781,378 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
             showToast('JSON 백업 파일을 저장했습니다.');
-          } catch (e) {
-            openTextModal('백업 코드', '파일 저장이 제한된 환경입니다. 아래 코드를 복사해 보관하세요.', payload);
+          } catch (err) {
+            openManualCopyModal(payload);
           }
-        };
-        document.getElementById('btn-copy-backup').onclick = function () {
-          var payload = JSON.stringify({ app: 'brew-log', version: 2, exportedAt: new Date().toISOString(), logs: state.logs, presets: state.presets }, null, 2);
+        });
+        on('btn-copy-backup', 'click', function () {
+          var payload = JSON.stringify({
+            app: 'brew-log', version: 2, exportedAt: new Date().toISOString(),
+            logs: state.logs, presets: ensurePresets()
+          }, null, 2);
           copyTextSafe(payload, 'JSON 백업 코드를 복사했습니다.');
-        };
-        document.getElementById('btn-import-text').onclick = function () {
-          openModal(
-            '<h3 class="modal-title">텍스트로 백업 복원</h3>' +
-            '<textarea id="imp-ta" class="modal-textarea" placeholder="복사해 둔 JSON 백업 코드를 붙여넣으세요"></textarea>' +
-            '<div style="display:flex;justify-content:flex-end;gap:8px">' +
-              '<button type="button" class="btn" id="imp-cancel">취소</button>' +
-              '<button type="button" class="btn primary" id="imp-go">다음</button>' +
-            '</div>'
-          );
-          document.getElementById('imp-cancel').onclick = closeAllOverlays;
-          document.getElementById('imp-go').onclick = function () {
-            promptRestore(document.getElementById('imp-ta').value);
-          };
-        };
-        document.getElementById('input-import-file').onchange = function (e) {
+        });
+        on('btn-import-text', 'click', openImportTextModal);
+        on('input-import-file', 'change', function (e) {
           var file = e.target.files && e.target.files[0];
           if (!file) return;
           var reader = new FileReader();
           reader.onload = function () { promptRestore(String(reader.result || '')); };
           reader.readAsText(file);
           e.target.value = '';
-        };
-        document.getElementById('btn-reset-sample').onclick = function () {
-          openModal(
-            '<h3 class="modal-title">초기 샘플로 복원할까요?</h3>' +
-            '<div style="font-size:13px;color:var(--text-2)">현재 저장된 일지와 기구 목록이 기본 샘플 상태로 초기화됩니다.</div>' +
-            '<div style="display:flex;justify-content:flex-end;gap:8px">' +
-              '<button type="button" class="btn" id="rs-no">취소</button>' +
-              '<button type="button" class="btn soft-danger" id="rs-yes">초기화</button>' +
-            '</div>'
-          );
-          document.getElementById('rs-no').onclick = closeAllOverlays;
-          document.getElementById('rs-yes').onclick = function () {
-            initData(true);
+        });
+
+        // Wheel Picker scroll & controls
+        var scroller = $('wheel-scroller');
+        if (scroller) {
+          scroller.addEventListener('scroll', function () {
+            if (state.wheelRaf) cancelAnimationFrame(state.wheelRaf);
+            state.wheelRaf = requestAnimationFrame(function () {
+              if (!state.wheelCat) return;
+              var idx = Math.round((scroller.scrollTop || 0) / WHEEL_ROW_H);
+              updateWheelHighlight(idx);
+            });
+          }, { passive: true });
+        }
+
+        on('btn-wheel-manage', 'click', function () {
+          state.wheelManage = !state.wheelManage;
+          this.textContent = state.wheelManage ? '완료' : '목록 관리';
+          if ($('wheel-body-picker')) $('wheel-body-picker').hidden = state.wheelManage;
+          if ($('wheel-body-manage')) $('wheel-body-manage').hidden = !state.wheelManage;
+          if (state.wheelManage) {
+            renderWheelManage();
+          } else {
+            renderWheelOptions();
+            var sc = $('wheel-scroller');
+            if (sc) {
+              sc.scrollTop = state.wheelIndex * WHEEL_ROW_H;
+              updateWheelHighlight(state.wheelIndex);
+            }
+          }
+        });
+
+        on('btn-wheel-add', 'click', function () {
+          var inp = $('wheel-add-input');
+          if (!inp || !state.wheelCat) return;
+          var val = inp.value.trim();
+          if (!val) return;
+          var list = ensurePresets()[state.wheelCat];
+          var idx = list.indexOf(val);
+          if (idx === -1) {
+            list.push(val);
+            idx = list.length - 1;
+            persistNow();
+            showToast('"' + val + '" 항목을 추가했습니다.');
+          }
+          state.wheelIndex = idx;
+          inp.value = '';
+          renderWheelOptions();
+          var sc = $('wheel-scroller');
+          if (sc) {
+            var top = idx * WHEEL_ROW_H;
+            try { sc.scrollTo({ top: top, behavior: 'smooth' }); } catch (e) { sc.scrollTop = top; }
+          }
+        });
+
+        on('btn-wheel-confirm', 'click', function () {
+          if (state.wheelCat) {
+            var list = ensurePresets()[state.wheelCat];
+            var picked = list[clamp(state.wheelIndex, 0, list.length - 1)];
+            if (picked) {
+              getLog().specs[state.wheelCat] = picked;
+              persistNow();
+              renderAll();
+            }
+          }
+          closeAllOverlays();
+        });
+
+        // Undo Toast
+        on('toast-undo', 'click', function () {
+          var fn = state.pendingUndo;
+          state.pendingUndo = null;
+          if ($('toast')) $('toast').classList.remove('is-open');
+          if (typeof fn === 'function') fn();
+        });
+
+        // Modal outer click closes without saving
+        on('overlay-modal', 'click', function (e) {
+          if (e.target === $('overlay-modal')) closeAllOverlays();
+        });
+
+        // Escape key closes active overlay
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && state.activeOverlayId) closeAllOverlays();
+        });
+
+        // Unified data-action click delegation
+        document.addEventListener('click', function (e) {
+          var target = e.target.closest('[data-action]');
+          if (!target) return;
+          var action = target.getAttribute('data-action');
+
+          if (action === 'close-overlay') {
+            closeAllOverlays();
+            return;
+          }
+          if (action === 'open-wheel') {
+            openWheel(target.getAttribute('data-cat'));
+            return;
+          }
+          if (action === 'wheel-pick') {
+            var wi = Number(target.getAttribute('data-idx'));
+            if (!isNaN(wi)) {
+              updateWheelHighlight(wi);
+              var sc = $('wheel-scroller');
+              if (sc) {
+                var top = wi * WHEEL_ROW_H;
+                try { sc.scrollTo({ top: top, behavior: 'smooth' }); } catch (err) { sc.scrollTop = top; }
+              }
+            }
+            return;
+          }
+          if (action === 'manage-select') {
+            var mi = Number(target.getAttribute('data-idx'));
+            var mlist = ensurePresets()[state.wheelCat];
+            if (mlist && mlist[mi]) {
+              getLog().specs[state.wheelCat] = mlist[mi];
+              persistNow();
+              renderAll();
+              closeAllOverlays();
+            }
+            return;
+          }
+          if (action === 'manage-move') {
+            var fi = Number(target.getAttribute('data-idx'));
+            var dir = Number(target.getAttribute('data-dir'));
+            var list = ensurePresets()[state.wheelCat];
+            var ti = fi + dir;
+            if (list && ti >= 0 && ti < list.length) {
+              var tmp = list[fi];
+              list[fi] = list[ti];
+              list[ti] = tmp;
+              persistNow();
+              renderWheelManage();
+            }
+            return;
+          }
+          if (action === 'manage-delete') {
+            var di = Number(target.getAttribute('data-idx'));
+            var dlist = ensurePresets()[state.wheelCat];
+            if (!dlist) return;
+            if (dlist.length <= 1) {
+              showToast('최소 1개 항목은 남겨두어야 합니다.');
+              return;
+            }
+            dlist.splice(di, 1);
+            persistNow();
+            renderWheelManage();
+            return;
+          }
+          if (action === 'grind-step') {
+            var gIn = $('draft-grind-input');
+            if (!gIn) return;
+            var cur = parseFloat(gIn.value);
+            var delta = parseFloat(target.getAttribute('data-delta')) || 0;
+            var next = Math.max(0, Math.round(((isNaN(cur) ? 18 : cur) + delta) * 10) / 10);
+            gIn.value = String(next);
+            return;
+          }
+          if (action === 'grind-unit') {
+            var u = target.getAttribute('data-unit');
+            var panel = $('sheet-panel');
+            if (panel) panel.setAttribute('data-draft-unit', u);
+            var chips = document.querySelectorAll('#grind-unit-chips .chip-btn');
+            for (var i = 0; i < chips.length; i++) {
+              chips[i].classList.toggle('active', chips[i].getAttribute('data-unit') === u);
+            }
+            return;
+          }
+          if (action === 'grind-apply') {
+            var gIn2 = $('draft-grind-input');
+            var panel2 = $('sheet-panel');
+            var val = gIn2 ? gIn2.value.trim() : '18';
+            var unit = panel2 ? (panel2.getAttribute('data-draft-unit') || '클릭') : '클릭';
+            getLog().specs.grindValue = val || '18';
+            getLog().specs.grindUnit = unit;
+            persistNow();
+            renderAll();
+            closeAllOverlays();
+            return;
+          }
+          if (action === 'open-dot') {
+            openDotModal(Number(target.getAttribute('data-idx')));
+            return;
+          }
+          if (action === 'pick-dot') {
+            var pi = Number(target.getAttribute('data-idx'));
+            var col = target.getAttribute('data-color');
+            if (getLog().timeline[pi]) {
+              getLog().timeline[pi].color = col;
+              persistNow();
+              renderTimeline();
+            }
+            closeAllOverlays();
+            return;
+          }
+          if (action === 'toggle-badge') {
+            var bi = Number(target.getAttribute('data-idx'));
+            var bst = getLog().timeline[bi];
+            if (!bst) return;
+            bst.badge = (bst.badge === 'Closed') ? 'Open' : 'Closed';
+            target.textContent = bst.badge;
+            target.className = 'badge ' + (bst.badge === 'Closed' ? 'closed' : 'open');
+            scheduleSave();
+            return;
+          }
+          if (action === 'open-water') {
+            openWaterSheet(Number(target.getAttribute('data-idx')));
+            return;
+          }
+          if (action === 'water-apply') {
+            var wIdx = Number(target.getAttribute('data-idx'));
+            var wst = getLog().timeline[wIdx];
+            if (wst) {
+              wst.water = $('draft-w-cur') ? $('draft-w-cur').value.trim() : wst.water;
+              wst.twoToneFrom = $('draft-w-from') ? $('draft-w-from').value.trim() : wst.twoToneFrom;
+              wst.approx = !!($('draft-w-approx') && $('draft-w-approx').checked);
+              wst.twoTone = !!($('draft-w-twotone') && $('draft-w-twotone').checked);
+              wst.done = !!($('draft-w-done') && $('draft-w-done').checked);
+              persistNow();
+              updateDerivedMetrics();
+            }
+            closeAllOverlays();
+            return;
+          }
+          if (action === 'open-step-options') {
+            openStepOptionsModal(Number(target.getAttribute('data-idx')));
+            return;
+          }
+          if (action === 'step-opt') {
+            var sIdx = Number(target.getAttribute('data-idx'));
+            var opt = target.getAttribute('data-opt');
+            var tl = getLog().timeline;
+            var st = tl[sIdx];
+            if (!st) return;
+
+            if (opt === 'badge') st.badge = st.badge ? '' : 'Closed';
+            else if (opt === 'water') { st.hasWater = !st.hasWater; if (st.hasWater && !st.water) st.water = '100'; }
+            else if (opt === 'callout') { st.hasCallout = !st.hasCallout; if (st.hasCallout && !st.callout) st.callout = '온도 조절 메모를 입력하세요'; }
+            else if (opt === 'target') st.hasTarget = !st.hasTarget;
+            else if (opt === 'up' && sIdx > 0) { var t1 = tl[sIdx - 1]; tl[sIdx - 1] = st; tl[sIdx] = t1; }
+            else if (opt === 'down' && sIdx < tl.length - 1) { var t2 = tl[sIdx + 1]; tl[sIdx + 1] = st; tl[sIdx] = t2; }
+            else if (opt === 'delete') {
+              var removed = tl.splice(sIdx, 1)[0];
+              persistNow();
+              renderTimeline();
+              closeAllOverlays();
+              showToast('단계를 삭제했습니다.', function () {
+                tl.splice(sIdx, 0, removed);
+                persistNow();
+                renderTimeline();
+              });
+              return;
+            }
+            persistNow();
+            renderTimeline();
+            closeAllOverlays();
+            return;
+          }
+          if (action === 'set-score') {
+            var key = target.getAttribute('data-key');
+            var val = Number(target.getAttribute('data-val'));
+            var sc = getLog().tasting.scores;
+            sc[key] = (sc[key] === val) ? 0 : val;
+            renderScores();
+            scheduleSave();
+            return;
+          }
+          if (action === 'toggle-tag') {
+            var tag = target.getAttribute('data-tag');
+            var tags = getLog().tasting.tags;
+            var pos = tags.indexOf(tag);
+            if (pos === -1) tags.push(tag); else tags.splice(pos, 1);
+            renderFlavorChips();
+            scheduleSave();
+            return;
+          }
+          if (action === 'copy-preview') {
+            var area = $('preview-prompt-area');
+            copyTextSafe(area ? area.value : buildGeminiPrompt(getLog()), '제미나이 질문용 레시피를 복사했습니다.');
+            closeAllOverlays();
+            return;
+          }
+          if (action === 'select-log') {
+            state.currentId = target.getAttribute('data-id');
             closeAllOverlays();
             renderAll();
-            showToast('초기 샘플로 복원했습니다.');
-          };
-        };
-      }
-
-      function promptRestore(rawText) {
-        var parsed;
-        try { parsed = JSON.parse(rawText); } catch (e) { showToast('유효한 JSON 형식이 아닙니다.'); return; }
-        var incoming = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.logs) ? parsed.logs : null);
-        if (!incoming) { showToast('Brew Log 백업 형식이 아닙니다.'); return; }
-        var inPresets = (parsed && parsed.presets && typeof parsed.presets === 'object') ? parsed.presets : null;
-
-        openModal(
-          '<h3 class="modal-title">백업 복원 방식 선택</h3>' +
-          '<div style="font-size:13px;color:var(--text-2)">불러온 일지: <strong>' + incoming.length + '건</strong></div>' +
-          '<button type="button" class="btn soft-amber full" id="res-merge">병합하기 (기존 유지 + 추가)</button>' +
-          '<button type="button" class="btn soft-danger full" id="res-over">덮어쓰기 (전체 교체)</button>' +
-          '<button type="button" class="btn full" id="res-cancel">취소</button>'
-        );
-        document.getElementById('res-cancel').onclick = closeAllOverlays;
-        document.getElementById('res-merge').onclick = function () {
-          incoming.forEach(function (it, i) { state.logs.push(migrateAndSanitizeLog(it, i)); });
-          if (inPresets) {
-            ['roasts', 'drippers', 'grinders'].forEach(function (k) {
-              if (Array.isArray(inPresets[k])) {
-                inPresets[k].forEach(function (v) { if (v && state.presets[k].indexOf(v) === -1) state.presets[k].push(String(v)); });
+            return;
+          }
+          if (action === 'confirm-delete-log') {
+            var curIdx = -1;
+            for (var k = 0; k < state.logs.length; k++) {
+              if (state.logs[k].id === state.currentId) { curIdx = k; break; }
+            }
+            if (curIdx !== -1) state.logs.splice(curIdx, 1);
+            if (state.logs.length === 0) state.logs.push(createSampleLog());
+            state.currentId = state.logs[0].id;
+            persistNow();
+            closeAllOverlays();
+            renderAll();
+            showToast('일지를 삭제했습니다.');
+            return;
+          }
+          if (action === 'parse-import-text') {
+            var ta = $('import-json-area');
+            promptRestore(ta ? ta.value : '');
+            return;
+          }
+          if (action === 'restore-merge' && pendingRestoreData) {
+            if (pendingRestoreData.presets) mergePresets(pendingRestoreData.presets);
+            var existingIds = {};
+            for (var r = 0; r < state.logs.length; r++) existingIds[state.logs[r].id] = true;
+            var added = 0;
+            for (var m = 0; m < pendingRestoreData.logs.length; m++) {
+              var item = pendingRestoreData.logs[m];
+              if (!existingIds[item.id]) {
+                state.logs.push(item);
+                added++;
               }
-            });
+            }
+            persistNow();
+            closeAllOverlays();
+            renderAll();
+            showToast(added + '개의 일지를 병합했습니다.');
+            pendingRestoreData = null;
+            return;
           }
-          saveAll(); closeAllOverlays(); renderAll(); showToast('병합 복원을 완료했습니다.');
-        };
-        document.getElementById('res-over').onclick = function () {
-          if (inPresets) {
-            ['roasts', 'drippers', 'grinders'].forEach(function (k) {
-              if (Array.isArray(inPresets[k]) && inPresets[k].length) state.presets[k] = inPresets[k].map(String);
-            });
+          if (action === 'restore-overwrite' && pendingRestoreData) {
+            state.logs = pendingRestoreData.logs;
+            state.currentId = state.logs[0].id;
+            if (pendingRestoreData.presets) {
+              state.presets = clone(DEFAULT_PRESETS);
+              mergePresets(pendingRestoreData.presets);
+            }
+            persistNow();
+            closeAllOverlays();
+            renderAll();
+            showToast('백업 데이터로 전체 복원했습니다.');
+            pendingRestoreData = null;
           }
-          state.logs = incoming.length ? incoming.map(migrateAndSanitizeLog) : [createSampleLog()];
-          state.currentId = state.logs[0].id;
-          saveAll(); closeAllOverlays(); renderAll(); showToast('덮어쓰기 복원을 완료했습니다.');
-        };
+        });
       }
 
       // =====================================================================
-      // 10. BOOT
+      // 11. BOOTSTRAP
       // =====================================================================
       try {
+        closeAllOverlays();
         initData(false);
         bindEvents();
         renderAll();
       } catch (err) {
-        showDiagnosticError('초기화 중 오류가 발생했습니다.', err && err.message ? err.message : String(err));
+        showErrorCard('초기화 중 오류가 발생했습니다', err && err.message ? err.message : String(err));
       }
     })();
   </script>
